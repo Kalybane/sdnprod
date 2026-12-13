@@ -1,512 +1,333 @@
-window.addEventListener('scroll',()=>{
-  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)
-  document.getElementById('back-top').classList.toggle('visible',window.scrollY>400)
+/* SDN · sdnprod.com */
+(function(){
+'use strict'
+const $=(s,r=document)=>r.querySelector(s)
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s))
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)')
+let paused=false
+const pauseHooks=[]
+function setPaused(v){
+  paused=v
+  $$('.motion-toggle').forEach(b=>b.setAttribute('aria-pressed',String(v)))
+  pauseHooks.forEach(f=>f(v))
+  document.body.classList.toggle('paused',v)
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.motion-toggle');if(b)setPaused(!paused)})
+
+/* ---------- language ---------- */
+const LANGS=['en','fr','es']
+let lang='en'
+function applyLang(l){
+  lang=LANGS.includes(l)?l:'en'
+  document.documentElement.lang=lang
+  $$('[data-en]').forEach(el=>{
+    const v=el.getAttribute('data-'+lang)||el.getAttribute('data-en')
+    if(el.closest('svg')) el.textContent=v
+    else if(el.tagName==='OPTION') el.textContent=v
+    else el.innerHTML=v
+  })
+  $$('[data-al-en]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-al-'+lang)||el.getAttribute('data-al-en')))
+  $$('[data-ph-en]').forEach(el=>el.setAttribute('placeholder',el.getAttribute('data-ph-'+lang)||el.getAttribute('data-ph-en')))
+  $$('[data-alt-en]').forEach(el=>el.setAttribute('alt',el.getAttribute('data-alt-'+lang)||el.getAttribute('data-alt-en')))
+  $$('.lang-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)))
+  updatePlayLabel()
+}
+let saved=null
+try{saved=localStorage.getItem('sdn-lang')}catch(e){}
+$$('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
+  applyLang(b.dataset.lang)
+  try{localStorage.setItem('sdn-lang',lang)}catch(e){}
+}))
+
+/* ---------- nav ---------- */
+const nav=$('#nav')
+const onScroll=()=>nav&&nav.classList.toggle('scrolled',window.scrollY>40)
+window.addEventListener('scroll',onScroll,{passive:true});onScroll()
+
+const menuBtn=$('#menu-btn'),menu=$('#mobile-menu')
+function setMenu(open){
+  if(!menuBtn||!menu)return
+  menuBtn.setAttribute('aria-expanded',String(open))
+  menu.hidden=!open
+  document.body.style.overflow=open?'hidden':''
+  ;['#main','.site-foot','.skip','.site-nav .brand'].forEach(sel=>{const el=$(sel);if(el)el.inert=open})
+  if(open){const f=$('a',menu);if(f)f.focus()}
+}
+if(menuBtn){
+  menuBtn.addEventListener('click',()=>setMenu(menuBtn.getAttribute('aria-expanded')!=='true'))
+  $$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)))
+  window.addEventListener('resize',()=>{if(window.innerWidth>900)setMenu(false)})
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return
+  if(menu&&!menu.hidden){setMenu(false);menuBtn.focus()}
+  const g=$('#glossary');if(g&&!g.hidden)toggleGlossary(false)
 })
 
-// Langue par défaut : anglais
-setLang('en')
-
-function setLang(lang){
-  document.documentElement.lang = lang
-  document.getElementById('btn-fr').classList.toggle('active',lang==='fr')
-  document.getElementById('btn-en').classList.toggle('active',lang==='en')
-  document.getElementById('btn-es').classList.toggle('active',lang==='es')
-  document.querySelectorAll('[data-fr]').forEach(el=>{
-    const val=el.getAttribute('data-'+lang) || el.getAttribute('data-en')
-    if(!val)return
-    if(el.tagName==='INPUT'&&el.type!=='submit'){el.placeholder=val}
-    else if(el.tagName==='OPTION'){el.textContent=val}
-    else if(el.classList.contains('marquee-item')){
-      const s=el.querySelector('span')
-      el.childNodes[0].textContent=val+' '
+/* ---------- hero background (same as before: red waves) ---------- */
+const canvas=$('#hero-canvas')
+if(canvas){
+  const ctx=canvas.getContext('2d')
+  let W,H,time=0,running=true,raf=0
+  function resize(){const d=Math.min(window.devicePixelRatio||1,2);W=canvas.offsetWidth;H=canvas.offsetHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)}
+  function frame(){
+    ctx.clearRect(0,0,W,H)
+    time+=0.008
+    let centerY=H*0.72
+    const hr=canvas.getBoundingClientRect(),cta=$('.hero-cta'),ses=$('#session')
+    if(cta&&ses){const a=cta.getBoundingClientRect().bottom-hr.top,b=ses.getBoundingClientRect().top-hr.top;if(b-a>60)centerY=(a+b)/2}
+    for(let w=0;w<4;w++){
+      const waveAmp=18+w*14,waveFreq=0.018-w*0.003,speed=0.6+w*0.2,alpha=0.18-w*0.035,yOffset=w*6
+      ctx.beginPath()
+      for(let x=0;x<=W;x+=2){
+        const y1=Math.sin(x*waveFreq+time*speed)*waveAmp
+        const y2=Math.sin(x*waveFreq*2.3+time*speed*1.4)*(waveAmp*0.3)
+        const env=0.6+0.4*Math.sin(time*0.3+w*0.8)
+        const y=centerY+yOffset+(y1+y2)*env
+        if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+      }
+      ctx.strokeStyle=`rgba(208,25,26,${alpha})`
+      ctx.lineWidth=1.2-w*0.2
+      ctx.stroke()
     }
-    else if(el.tagName==='text'||el.closest && el.closest('svg')){el.textContent=val}
-    else{el.innerHTML=val}
-  })
-  const placeholders = {
-    fr: {name:'Votre nom', email:'votre@email.com', msg:'Décrivez votre projet...'},
-    en: {name:'Your name', email:'your@email.com', msg:'Describe your project...'},
-    es: {name:'Tu nombre', email:'tu@email.com', msg:'Describe tu proyecto...'}
+    ctx.beginPath();ctx.moveTo(0,centerY);ctx.lineTo(W,centerY)
+    ctx.strokeStyle='rgba(208,25,26,0.06)';ctx.lineWidth=0.5;ctx.stroke()
   }
-  const p = placeholders[lang] || placeholders.en
-  document.getElementById('f-name').placeholder = p.name
-  document.getElementById('f-email').placeholder = p.email
-  document.getElementById('f-msg').placeholder = p.msg
+  function loop(){frame();if(running&&!paused&&!reduce.matches)raf=requestAnimationFrame(loop)}
+  pauseHooks.push(v=>{cancelAnimationFrame(raf);if(!v&&running&&!reduce.matches)loop()})
+  window.addEventListener('resize',()=>{resize();if(reduce.matches)frame()})
+  resize();loop()
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>{
+      running=e.isIntersecting
+      cancelAnimationFrame(raf)
+      if(running&&!paused&&!reduce.matches)loop()
+    }).observe(canvas)
+  }
 }
 
-// FORMSPREE AJAX SUBMIT
-const form=document.getElementById('contact-form')
+/* ---------- montage session under Welcome ---------- */
+const session=$('#session'),head=$('#session-head'),tc=$('#session-tc')
+if(session&&head&&tc){
+  const clips=$$('.clip',session).map(c=>({el:c,l:+c.dataset.l,w:+c.dataset.w}))
+  const LOOP=16000,FPS=25,LABEL=66
+  let start=performance.now(),visible=true
+  function pad(n){return String(n).padStart(2,'0')}
+  function draw(t){
+    const p=((t-start)%LOOP)/LOOP
+    const lane=session.clientWidth-LABEL
+    head.style.transform=`translateX(${(p*lane).toFixed(1)}px)`
+    const pc=p*100
+    clips.forEach(c=>c.el.classList.toggle('on',pc>=c.l&&pc<=c.l+c.w))
+    const secs=(t-start)/1000,f=Math.floor(secs*FPS)%FPS,s=Math.floor(secs)%60,m=Math.floor(secs/60)%60
+    tc.textContent=`00:${pad(m)}:${pad(s)}:${pad(f)}`
+  }
+  let off=0,stoppedAt=0
+  function tick(t){if(visible&&!paused&&!reduce.matches){draw(t-off);requestAnimationFrame(tick)}}
+  pauseHooks.push(v=>{const n=performance.now();if(v)stoppedAt=n;else{off+=n-stoppedAt;if(visible&&!reduce.matches)requestAnimationFrame(tick)}})
+  if(reduce.matches){draw(start+LOOP*0.38)}else requestAnimationFrame(tick)
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>{
+      const was=visible;visible=e.isIntersecting
+      if(visible&&!was&&!paused&&!reduce.matches)requestAnimationFrame(tick)
+    }).observe(session)
+  }
+}
+
+/* ---------- screening room ---------- */
+const player=$('#player'),poster=$('#player-poster'),start=$('#player-start'),flag=$('#player-flag')
+const pTitle=$('#player-title'),pRole=$('#player-role')
+const items=$$('.pl-item')
+const ROLES={}
+let current=$('.pl-item.is-current')
+function embed(src){
+  if(src.startsWith('yt:'))return `https://www.youtube-nocookie.com/embed/${src.slice(3)}?autoplay=1&rel=0&modestbranding=1`
+  if(src.startsWith('pl:'))return `https://www.youtube-nocookie.com/embed/videoseries?list=${src.slice(3).split('|')[0]}&autoplay=1&rel=0`
+  if(src.startsWith('vimeo:'))return `https://player.vimeo.com/video/${src.slice(6)}?autoplay=1&dnt=1`
+  return ''
+}
+function updatePlayLabel(){
+  if(!start||!current)return
+  const words={en:'Play',fr:'Lire',es:'Reproducir'}[lang]||'Play'
+  start.setAttribute('aria-label',words+' '+$('.pl-title',current).textContent)
+}
+function select(li,{play=false,scroll=false,flagKey=null}={}){
+  if(!li||!player)return
+  const btn=$('.pl-btn',li)
+  if(current)current.classList.remove('is-current')
+  current=li;li.classList.add('is-current')
+  const old=$('iframe',player);if(old)old.remove()
+  poster.src=btn.dataset.big
+  poster.onerror=()=>{poster.onerror=null;poster.src=$('img',li).src}
+  poster.hidden=false;start.hidden=false
+  pTitle.textContent=$('.pl-title',li).textContent
+  const r=$('.pl-role',li)
+  LANGS.forEach(l=>pRole.setAttribute('data-'+l,r.getAttribute('data-'+l)))
+  pRole.innerHTML=r.getAttribute('data-'+lang)||r.getAttribute('data-en')
+  const cl=$('#cat-label-text')
+  if(cl){const latest=$('.pl-btn',li).dataset.src==='yt:HiV4mL3h-eg'
+    const L=latest?{en:'Latest work',fr:'Dernier travail',es:'Último trabajo'}:{en:'Now playing',fr:'En lecture',es:'Reproduciendo'}
+    LANGS.forEach(l=>cl.setAttribute('data-'+l,L[l]));cl.textContent=L[lang]}
+  updatePlayLabel()
+  if(scroll)player.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'})
+  if(play)playCurrent()
+}
+function playCurrent(){
+  if(!current||!player)return
+  const src=$('.pl-btn',current).dataset.src
+  const f=document.createElement('iframe')
+  f.src=embed(src)
+  f.title=$('.pl-title',current).textContent
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+  f.allowFullscreen=true
+  player.appendChild(f)
+  poster.hidden=true;start.hidden=true;if(flag)flag.hidden=true
+  playing=true;updateLights()
+  f.focus()
+}
+if(start)start.addEventListener('click',playCurrent)
+items.forEach(li=>$('.pl-btn',li).addEventListener('click',()=>{
+  const inView=(()=>{const r=player.getBoundingClientRect();return r.top>=-r.height*0.3&&r.bottom<=window.innerHeight+r.height*0.3})()
+  select(li,{play:true,scroll:!inView})
+}))
+const reelBtn=$('#play-reel')
+if(reelBtn)reelBtn.addEventListener('click',()=>{
+  const reel=items.find(li=>$('.pl-btn',li).dataset.src==='yt:Cs5U4noLgGo')
+  setFilter('all',null)
+  select(reel,{play:true,scroll:true})
+})
+
+/* filters */
+const filterBtns=$$('.filter:not(.filter-series)'),note=$('#resound-note')
+const postersBtns=$$('.filter-series')
+const LIMIT=15,moreWrap=$('#more'),moreBtn=$('#more-btn')
+let expanded=false
+if(moreBtn)moreBtn.addEventListener('click',()=>{expanded=true;setFilter('all',null);const nxt=items[LIMIT];if(nxt)$('.pl-btn',nxt).focus({preventScroll:true})})
+function setFilter(cat,group,name){
+  filterBtns.forEach(b=>b.setAttribute('aria-pressed',String(!group&&b.dataset.filter===cat)))
+  postersBtns.forEach(b=>b.setAttribute('aria-pressed',String(!!group&&b.dataset.group===group)))
+  const limited=!group&&cat==='all'&&!expanded
+  items.forEach((li,i)=>{
+    const ok=group?li.dataset.group===group:(cat==='all'||li.dataset.cat===cat)
+    li.hidden=!ok||(limited&&i>=LIMIT&&!li.classList.contains('is-current'))
+  })
+  if(moreWrap)moreWrap.hidden=!limited
+  if(note)note.hidden=!(cat==='resound'&&!group)
+}
+filterBtns.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter,null)))
+postersBtns.forEach(b=>b.addEventListener('click',()=>{
+  if(b.getAttribute('aria-pressed')==='true'){setFilter('all',null);return}
+  setFilter('all',b.dataset.group)
+}))
+
+/* lights down while a video plays in view */
+let playing=false,screenVisible=false
+function updateLights(){document.body.classList.toggle('lights',playing&&screenVisible)}
+const screening=$('#screening')
+if(screening&&'IntersectionObserver' in window){
+  new IntersectionObserver(([e])=>{screenVisible=e.intersectionRatio>0.45;if(!screenVisible)playing=playing&&!!$('iframe',player);updateLights()},{threshold:[0,0.45,0.7]}).observe(screening)
+}
+
+
+/* ---------- pipeline: arrows that grow from box to box ---------- */
+const pipe=$('.pipeline')
+if(pipe){
+  const mods={};$$('.pm',pipe).forEach(g=>mods[g.dataset.mod]=g)
+  const ars={}
+  $$('.ar',pipe).forEach(g=>{
+    const f=$('.ar-fill',g),h=$('.ar-h',g),L=f.getTotalLength()
+    f.style.strokeDasharray=L+' '+L
+    ars[g.dataset.ar]={f,h,L,last:-1}
+  })
+  const CYCLE=12000
+  const ACT=[['brief',0,.1],['sd',.18,.42],['mix',.5,.72],['del',.8,1]]
+  const FILL=[['tl',.01,.08],['m0',.1,.18],['in-a',.22,.29],['m1',.42,.5],['in-b',.53,.6],['fb-l',.62,.7],['fb-r',.62,.7],['m2',.72,.8]]
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2
+  function place(a,q){
+    if(q===a.last)return;a.last=q
+    const l=a.L*q
+    a.f.style.strokeDashoffset=(a.L-l).toFixed(2)
+    if(q<=0){a.h.style.opacity=0;return}
+    const p1=a.f.getPointAtLength(l),p0=a.f.getPointAtLength(Math.max(0,l-1))
+    const ang=Math.atan2(p1.y-p0.y,p1.x-p0.x)*180/Math.PI
+    a.h.setAttribute('transform',`translate(${p1.x.toFixed(2)} ${p1.y.toFixed(2)}) rotate(${ang.toFixed(1)})`)
+    a.h.style.opacity=1
+  }
+  function frame(now){
+    const p=(now%CYCLE)/CYCLE
+    const fade=p>.95?Math.max(0,1-(p-.95)/.04):1
+    ACT.forEach(([k,s,e])=>mods[k].classList.toggle('on',p>=s&&p<e))
+    mods.del.classList.toggle('done',p>.86&&p<.98)
+    FILL.forEach(([k,s,e])=>{
+      const a=ars[k];if(!a)return
+      const q=p>=.99?0:ease(Math.max(0,Math.min(1,(p-s)/(e-s))))
+      place(a,+q.toFixed(4))
+      a.f.style.opacity=fade;if(q>0)a.h.style.opacity=fade
+    })
+  }
+  let run=false
+  let pOff=0,pStop=0
+  function loop(now){if(!run||paused)return;frame(now-pOff);requestAnimationFrame(loop)}
+  pauseHooks.push(v=>{const n=performance.now();if(v)pStop=n;else{pOff+=n-pStop;if(run&&!reduce.matches)requestAnimationFrame(loop)}})
+  if(reduce.matches){pipe.classList.add('still');Object.values(ars).forEach(a=>{a.f.style.strokeDashoffset=0})}
+  else if('IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was&&!paused)requestAnimationFrame(loop)}).observe(pipe)
+  }else{run=true;requestAnimationFrame(loop)}
+}
+
+/* ---------- glossary ---------- */
+const gBtn=$('#glossary-btn'),gPanel=$('#glossary'),gClose=$('#glossary-close')
+function toggleGlossary(open){
+  if(!gPanel)return
+  gPanel.hidden=!open
+  gBtn.setAttribute('aria-expanded',String(open))
+  if(open)gClose.focus();else gBtn.focus()
+}
+if(gBtn)gBtn.addEventListener('click',()=>toggleGlossary(gPanel.hidden))
+if(gClose)gClose.addEventListener('click',()=>toggleGlossary(false))
+
+/* ---------- inspiration shelves ---------- */
+$$('.shelf').forEach(sh=>{
+  const row=$('.shelf-row',sh)
+  $$('[data-shelf]',sh).forEach(b=>b.addEventListener('click',()=>{
+    row.scrollBy({left:+b.dataset.shelf*row.clientWidth*0.8,behavior:reduce.matches?'auto':'smooth'})
+  }))
+})
+
+/* ---------- contact form ---------- */
+const form=$('#contact-form')
 if(form){
+  const status=$('#form-status'),btn=$('#form-submit')
+  const T={
+    sending:{en:'Sending',fr:'Envoi',es:'Enviando'},
+    ok:{en:"Message sent. I'll get back to you shortly.",fr:'Message envoyé. Je vous réponds rapidement.',es:'Mensaje enviado. Te responderé en breve.'},
+    err:{en:'Something went wrong. Please try again, or write to sdnathanpro@gmail.com.',fr:"L'envoi a échoué. Réessayez, ou écrivez à sdnathanpro@gmail.com.",es:'Algo ha fallado. Inténtalo de nuevo o escribe a sdnathanpro@gmail.com.'},
+    missing:{en:'Please fill in your name, email and message.',fr:'Merci de remplir votre nom, votre email et votre message.',es:'Rellena tu nombre, tu email y tu mensaje.'}
+  }
+  function mark(i){const bad=!i.checkValidity();i.classList.toggle('invalid',bad);if(bad)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
+  $$('input[required],textarea[required]',form).forEach(i=>{
+    i.addEventListener('blur',()=>mark(i))
+    i.addEventListener('input',()=>{if(i.checkValidity())mark(i)})
+  })
   form.addEventListener('submit',async e=>{
     e.preventDefault()
-    const btn=form.querySelector('.form-submit')
-    const success=document.getElementById('form-success')
-    const lang=document.documentElement.lang||'en'
-    const label=btn.getAttribute('data-'+lang)||btn.getAttribute('data-en')
-    const errMsg={fr:'Erreur, réessayez',en:'Error, please try again',es:'Error, inténtalo de nuevo'}[lang]||'Error, please try again'
-    btn.textContent='...'
-    btn.disabled=true
-    try{
-      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
-      if(res.ok){
-        success.style.display='block'
-        form.reset()
-        btn.textContent=label
-      } else {
-        btn.textContent=errMsg
-      }
-    } catch(err){
-      btn.textContent=errMsg
+    if(!form.checkValidity()){
+      const fields=$$('input[required],textarea[required]',form);fields.forEach(mark)
+      status.textContent=T.missing[lang]
+      const first=fields.find(i=>!i.checkValidity());if(first)first.focus()
+      return
     }
+    btn.disabled=true;status.textContent=T.sending[lang]
+    try{
+      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      if(res.ok){form.reset();$$('[aria-invalid]',form).forEach(i=>i.removeAttribute('aria-invalid'));status.textContent=T.ok[lang]}
+      else status.textContent=T.err[lang]
+    }catch(err){status.textContent=T.err[lang]}
     btn.disabled=false
   })
 }
 
-const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring')
-let mx=0,my=0,rx=0,ry=0
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'})
-function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
-animRing()
-document.querySelectorAll('a,button,.work-card,.demo-reel-card,.service-card,#back-top,.nav-logo').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'))
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'))
-})
-
-const canvas=document.getElementById('hero-canvas'),ctx=canvas.getContext('2d')
-let W,H,time=0
-
-function resize(){
-  W=canvas.width=canvas.offsetWidth
-  H=canvas.height=canvas.offsetHeight
-}
-
-function draw(){
-  ctx.clearRect(0,0,W,H)
-  time+=0.008
-
-  const centerY = H * 0.72
-  const numWaves = 4
-
-  for(let w=0;w<numWaves;w++){
-    const waveAmp = 18 + w * 14
-    const waveFreq = 0.018 - w * 0.003
-    const speed = 0.6 + w * 0.2
-    const alpha = 0.18 - w * 0.035
-    const yOffset = w * 6
-
-    ctx.beginPath()
-    for(let x=0;x<=W;x+=2){
-      const y1 = Math.sin(x * waveFreq + time * speed) * waveAmp
-      const y2 = Math.sin(x * waveFreq * 2.3 + time * speed * 1.4) * (waveAmp * 0.3)
-      const env = 0.6 + 0.4 * Math.sin(time * 0.3 + w * 0.8)
-      const y = centerY + yOffset + (y1 + y2) * env
-
-      if(x === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
-    }
-
-    ctx.strokeStyle = `rgba(208,25,26,${alpha})`
-    ctx.lineWidth = 1.2 - w * 0.2
-    ctx.stroke()
-  }
-
-  ctx.beginPath()
-  ctx.moveTo(0, centerY)
-  ctx.lineTo(W, centerY)
-  ctx.strokeStyle = 'rgba(208,25,26,0.06)'
-  ctx.lineWidth = 0.5
-  ctx.stroke()
-
-  requestAnimationFrame(draw)
-}
-
-window.addEventListener('resize',resize);resize();draw()
-
-// MUTE GLOBAL
-let globalMuted = false
-
-function soundCrush(){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const steps = [660, 440, 220]
-  steps.forEach((freq, i)=>{
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    osc.connect(g); g.connect(ctx.destination)
-    osc.type = 'square'
-    const st = t + i * 0.028
-    osc.frequency.setValueAtTime(freq, st)
-    g.gain.setValueAtTime(0.026, st)
-    g.gain.exponentialRampToValueAtTime(0.001, st + 0.025)
-    osc.start(st); osc.stop(st + 0.03)
-  })
-}
-
-function soundUncrush(){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const steps = [220, 440, 660]
-  steps.forEach((freq, i)=>{
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    osc.connect(g); g.connect(ctx.destination)
-    osc.type = 'square'
-    const st = t + i * 0.025
-    osc.frequency.setValueAtTime(freq, st)
-    g.gain.setValueAtTime(0.021, st)
-    g.gain.exponentialRampToValueAtTime(0.001, st + 0.022)
-    osc.start(st); osc.stop(st + 0.027)
-  })
-}
-
-// Son retour accueil — bip chaleureux type console
-function soundHome(){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const r = 0.95 + Math.random() * 0.1
-  const pairs = [{f:330*r, d:0}, {f:440*r, d:0.07}]
-  pairs.forEach(({f, d})=>{
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    const filt = ctx.createBiquadFilter()
-    filt.type = 'lowpass'; filt.frequency.value = 2200; filt.Q.value = 0.8
-    osc.connect(filt); filt.connect(g); g.connect(ctx.destination)
-    osc.type = 'triangle'
-    osc.frequency.setValueAtTime(f, t + d)
-    g.gain.setValueAtTime(0, t + d)
-    g.gain.linearRampToValueAtTime(0.09, t + d + 0.012)
-    g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.1)
-    osc.start(t + d); osc.stop(t + d + 0.12)
-  })
-}
-
-function toggleMute(){
-  const btn = document.getElementById('mute-btn')
-  const iconSound = document.getElementById('icon-sound')
-  const iconMuted = document.getElementById('icon-muted')
-  globalMuted = !globalMuted
-  if(globalMuted){
-    soundCrush()
-    setTimeout(()=>{
-      if(audioCtx) audioCtx.suspend()
-    }, 280)
-    btn.classList.add('muted')
-    iconSound.style.display = 'none'
-    iconMuted.style.display = 'block'
-  } else {
-    if(audioCtx) audioCtx.resume()
-    setTimeout(()=> soundUncrush(), 50)
-    btn.classList.remove('muted')
-    iconSound.style.display = 'block'
-    iconMuted.style.display = 'none'
-  }
-}
-
-// Arrêt auto quand une iframe est cliquée
-const AudioCtx = window.AudioContext || window.webkitAudioContext
-let audioCtx = null
-function getCtx(){ if(!audioCtx) audioCtx = new AudioCtx(); return audioCtx }
-
-// Son global doux, Nintendo-like, fréquence randomisée
-function soundClick(){
-  const ctx = getCtx()
-  const rand = 0.82 + Math.random() * 0.36
-  const baseFreq = 520 * rand
-  const osc = ctx.createOscillator()
-  const gain = ctx.createGain()
-  const filter = ctx.createBiquadFilter()
-  filter.type = 'lowpass'; filter.frequency.value = 2200; filter.Q.value = 0.8
-  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination)
-  osc.type = 'sine'
-  osc.frequency.setValueAtTime(baseFreq, ctx.currentTime)
-  osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.6, ctx.currentTime + 0.055)
-  gain.gain.setValueAtTime(0.0, ctx.currentTime)
-  gain.gain.linearRampToValueAtTime(0.056, ctx.currentTime + 0.006)
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07)
-  osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.08)
-}
-
-// Son CTA "Travailler ensemble" positif, lumineux, montée affirmée
-function soundCTA(){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const r = 0.92 + Math.random() * 0.16 // pitch randomizer ±8%
-  const pairs = [{f1:440*r, f2:660*r, delay:0}, {f1:550*r, f2:825*r, delay:0.07}]
-  pairs.forEach(({f1, f2, delay})=>{
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    const filt = ctx.createBiquadFilter()
-    filt.type = 'lowpass'; filt.frequency.value = 3000; filt.Q.value = 0.8
-    osc.connect(filt); filt.connect(g); g.connect(ctx.destination)
-    osc.type = 'triangle'
-    osc.frequency.setValueAtTime(f1, t + delay)
-    osc.frequency.exponentialRampToValueAtTime(f2, t + delay + 0.06)
-    g.gain.setValueAtTime(0.0, t + delay)
-    g.gain.linearRampToValueAtTime(0.099, t + delay + 0.012)
-    g.gain.exponentialRampToValueAtTime(0.001, t + delay + 0.13)
-    osc.start(t + delay); osc.stop(t + delay + 0.15)
-  })
-  const osc3 = ctx.createOscillator()
-  const g3 = ctx.createGain()
-  osc3.connect(g3); g3.connect(ctx.destination)
-  osc3.type = 'sine'
-  osc3.frequency.setValueAtTime(1320*r, t + 0.1)
-  osc3.frequency.exponentialRampToValueAtTime(1760*r, t + 0.18)
-  g3.gain.setValueAtTime(0.0, t + 0.1)
-  g3.gain.linearRampToValueAtTime(0.0495, t + 0.13)
-  g3.gain.exponentialRampToValueAtTime(0.001, t + 0.22)
-  osc3.start(t + 0.1); osc3.stop(t + 0.24)
-}
-
-function soundConfirm(){
-  const ctx = getCtx()
-  const r = 0.95 + Math.random() * 0.1
-  const notes = [330*r, 440*r, 550*r]
-  notes.forEach((freq, i)=>{
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.connect(gain); gain.connect(ctx.destination)
-    osc.type = 'sine'
-    const t = ctx.currentTime + i * 0.07
-    osc.frequency.setValueAtTime(freq, t)
-    gain.gain.setValueAtTime(0.0, t)
-    gain.gain.linearRampToValueAtTime(0.1, t + 0.03)
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12)
-    osc.start(t); osc.stop(t + 0.13)
-  })
-}
-
-function soundSwitch(){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const r = 0.88 + Math.random() * 0.24
-  const buf1 = ctx.createBuffer(1, ctx.sampleRate * 0.004, ctx.sampleRate)
-  const d1 = buf1.getChannelData(0)
-  for(let i=0;i<d1.length;i++) d1[i] = (Math.random()*2-1) * Math.exp(-i / (d1.length * 0.3))
-  const n1 = ctx.createBufferSource()
-  n1.buffer = buf1
-  const f1 = ctx.createBiquadFilter()
-  f1.type = 'bandpass'; f1.frequency.value = 3500*r; f1.Q.value = 2.5
-  const g1 = ctx.createGain()
-  n1.connect(f1); f1.connect(g1); g1.connect(ctx.destination)
-  g1.gain.setValueAtTime(0.101, t)
-  g1.gain.exponentialRampToValueAtTime(0.001, t + 0.004)
-  n1.start(t); n1.stop(t + 0.006)
-  const osc = ctx.createOscillator()
-  const og = ctx.createGain()
-  const fOsc = ctx.createBiquadFilter()
-  fOsc.type = 'bandpass'; fOsc.frequency.value = 1200*r; fOsc.Q.value = 3
-  osc.connect(fOsc); fOsc.connect(og); og.connect(ctx.destination)
-  osc.type = 'sine'
-  osc.frequency.setValueAtTime(1200*r, t + 0.001)
-  osc.frequency.exponentialRampToValueAtTime(700*r, t + 0.035)
-  og.gain.setValueAtTime(0.067, t + 0.001)
-  og.gain.exponentialRampToValueAtTime(0.001, t + 0.04)
-  osc.start(t + 0.001); osc.stop(t + 0.045)
-}
-
-// Son clic vidéo lancement type jeu vidéo
-function soundPlay(){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const r = 0.9 + Math.random() * 0.2
-  const notes = [330*r, 440*r, 554*r, 660*r]
-  notes.forEach((freq, i)=>{
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    const filt = ctx.createBiquadFilter()
-    filt.type = 'lowpass'; filt.frequency.value = 3500; filt.Q.value = 0.6
-    osc.connect(filt); filt.connect(g); g.connect(ctx.destination)
-    osc.type = 'square'
-    const st = t + i * 0.045
-    osc.frequency.setValueAtTime(freq, st)
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.08, st + 0.04)
-    g.gain.setValueAtTime(0.0, st)
-    g.gain.linearRampToValueAtTime(0.042, st + 0.008)
-    g.gain.exponentialRampToValueAtTime(0.001, st + 0.09)
-    osc.start(st); osc.stop(st + 0.1)
-  })
-  const osc2 = ctx.createOscillator()
-  const g2 = ctx.createGain()
-  osc2.connect(g2); g2.connect(ctx.destination)
-  osc2.type = 'triangle'
-  osc2.frequency.setValueAtTime(880*r, t + 0.18)
-  osc2.frequency.exponentialRampToValueAtTime(1100*r, t + 0.26)
-  g2.gain.setValueAtTime(0.0, t + 0.18)
-  g2.gain.linearRampToValueAtTime(0.054, t + 0.2)
-  g2.gain.exponentialRampToValueAtTime(0.001, t + 0.32)
-  osc2.start(t + 0.18); osc2.stop(t + 0.34)
-}
-
-// Assignation son play sur les vignettes Works
-document.querySelectorAll('.lazy-thumb, .demo-reel-thumb').forEach(el=>{
-  el.addEventListener('click', soundPlay)
-})
-
-// THEME JOUR/NUIT
-function soundTheme(toLight){
-  const ctx = getCtx()
-  const t = ctx.currentTime
-  const r = 0.93 + Math.random() * 0.14
-  if(toLight){
-    // Flash lumineux court — montée rapide
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    const filt = ctx.createBiquadFilter()
-    filt.type = 'lowpass'; filt.frequency.value = 5000; filt.Q.value = 0.4
-    osc.connect(filt); filt.connect(g); g.connect(ctx.destination)
-    osc.type = 'triangle'
-    osc.frequency.setValueAtTime(440 * r, t)
-    osc.frequency.exponentialRampToValueAtTime(1200 * r, t + 0.08)
-    g.gain.setValueAtTime(0, t)
-    g.gain.linearRampToValueAtTime(0.09, t + 0.01)
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12)
-    osc.start(t); osc.stop(t + 0.14)
-  } else {
-    // Extinction douce — descente rapide
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    osc.connect(g); g.connect(ctx.destination)
-    osc.type = 'sine'
-    osc.frequency.setValueAtTime(880 * r, t)
-    osc.frequency.exponentialRampToValueAtTime(220 * r, t + 0.1)
-    g.gain.setValueAtTime(0.07, t)
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12)
-    osc.start(t); osc.stop(t + 0.14)
-  }
-}
-
-function toggleTheme(){
-  const isLight = document.body.classList.toggle('light-mode')
-  document.getElementById('icon-moon').style.display = isLight ? 'none' : 'block'
-  document.getElementById('icon-sun').style.display = isLight ? 'block' : 'none'
-  soundTheme(isLight)
-}
-
-document.querySelector('.nav-logo').addEventListener('click', soundHome)
-document.querySelector('#back-top').addEventListener('click', soundHome)
-document.querySelectorAll('.btn-primary').forEach(el=> el.addEventListener('click', soundCTA))
-document.querySelectorAll('.form-submit').forEach(el=> el.addEventListener('click', soundConfirm))
-document.querySelectorAll('.lang-btn').forEach(el=> el.addEventListener('click', soundSwitch))
-document.querySelectorAll('a:not(.btn-primary), .work-card, .demo-reel-card, .service-card, .btn-ghost').forEach(el=>{
-  el.addEventListener('click', soundClick)
-})
-
-// HAMBURGER MENU
-function toggleMobileMenu(){
-  const menu = document.getElementById('mobile-menu')
-  const btn = document.getElementById('hamburger')
-  const open = menu.classList.toggle('open')
-  btn.classList.toggle('open', open)
-  document.body.style.overflow = open ? 'hidden' : ''
-}
-function closeMobileMenu(){
-  document.getElementById('mobile-menu').classList.remove('open')
-  document.getElementById('hamburger').classList.remove('open')
-  document.body.style.overflow = ''
-}
-function updateMobileLang(lang){
-  document.getElementById('mob-btn-fr').classList.toggle('active', lang==='fr')
-  document.getElementById('mob-btn-en').classList.toggle('active', lang==='en')
-  document.getElementById('mob-btn-es').classList.toggle('active', lang==='es')
-}
-
-// FORM VALIDATION retour visuel si champs vides
-const contactForm = document.getElementById('contact-form')
-if(contactForm){
-  const inputs = contactForm.querySelectorAll('input[required], textarea[required]')
-  inputs.forEach(input=>{
-    input.addEventListener('blur', ()=>{
-      if(!input.value.trim()){
-        input.style.borderColor = 'var(--red)'
-      } else {
-        input.style.borderColor = 'var(--border)'
-      }
-    })
-    input.addEventListener('input', ()=>{
-      if(input.value.trim()) input.style.borderColor = 'var(--border)'
-    })
-  })
-}
-
-// LAZY LOADING iframes chargées au clic
-function lazyLoad(thumb){
-  const src = thumb.getAttribute('data-src')
-  if(!src || thumb.querySelector('iframe')) return
-  const iframe = document.createElement('iframe')
-  iframe.src = src + '?autoplay=1'
-  iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:none'
-  iframe.allow = 'accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture'
-  iframe.allowFullscreen = true
-  thumb.innerHTML = ''
-  thumb.appendChild(iframe)
-}
-function lazyLoadVimeo(thumb){
-  const src = thumb.getAttribute('data-src')
-  if(!src || thumb.querySelector('iframe')) return
-  const iframe = document.createElement('iframe')
-  iframe.src = src + '?autoplay=1'
-  iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:none'
-  iframe.allow = 'autoplay;fullscreen;picture-in-picture'
-  iframe.allowFullscreen = true
-  thumb.innerHTML = ''
-  thumb.appendChild(iframe)
-}
-
-function scrollCarousel(btn, dir) {
-  const carousel = btn.closest('.inspi-cat-block').querySelector('.inspi-carousel');
-  const slideW = carousel.querySelector('.inspi-slide').offsetWidth + 3;
-  carousel.scrollBy({ left: dir * slideW * 4, behavior: 'smooth' });
-  if (carousel._pauseAutoScroll) carousel._pauseAutoScroll();
-}
-
-/* ---------------------------------------------- */
-
-function initAutoScrollCarousels() {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.inspi-carousel').forEach(carousel => {
-    carousel.style.scrollBehavior = 'auto';
-    let direction = 1;
-    let paused = false;
-    let resumeTimer = null;
-    const speed = 0.03; // px per ms — slow drift
-
-    const pause = () => { paused = true; };
-    const resume = () => { paused = false; };
-    const pauseTemporarily = () => {
-      paused = true;
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { paused = false; }, 2200);
-    };
-    carousel._pauseAutoScroll = pauseTemporarily;
-
-    carousel.addEventListener('mouseenter', pause);
-    carousel.addEventListener('mouseleave', resume);
-    carousel.addEventListener('touchstart', pause, { passive: true });
-    carousel.addEventListener('touchend', pauseTemporarily, { passive: true });
-    carousel.addEventListener('wheel', pauseTemporarily, { passive: true });
-
-    let lastTime = null;
-    function step(timestamp) {
-      if (lastTime === null) lastTime = timestamp;
-      const dt = Math.min(timestamp - lastTime, 100);
-      lastTime = timestamp;
-      if (!paused && !reduceMotion.matches) {
-        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-        if (maxScroll > 0) {
-          carousel.scrollLeft += direction * speed * dt;
-          if (carousel.scrollLeft >= maxScroll) {
-            carousel.scrollLeft = maxScroll;
-            direction = -1;
-          } else if (carousel.scrollLeft <= 0) {
-            carousel.scrollLeft = 0;
-            direction = 1;
-          }
-        }
-      }
-      requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
-}
-try { initAutoScrollCarousels(); } catch (e) { console.error('Auto-scroll carousels failed:', e); }
+if(items.length)setFilter('all',null)
+if(reduce.matches)$$('.motion-toggle').forEach(b=>b.hidden=true)
+applyLang(saved||'en')
+})()
