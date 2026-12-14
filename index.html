@@ -6,8 +6,10 @@
 <title>SDN · Sound designer</title>
 <meta name="description" content="SDN, independent sound designer, sound editor and mixer. Sound design, sound editing, Foley and mixing for animation, film and games. Based in France, working remotely.">
 <link rel="canonical" href="https://sdnprod.com/">
-<link rel="icon" type="image/svg+xml" href="img/logo.svg">
-<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#0A0A0A">
 <meta property="og:title" content="SDN · Sound designer">
 <meta property="og:description" content="Sound design, sound editing and mixing for animation, film and games.">
@@ -46,7 +48,8 @@
   "knowsAbout": ["Sound design", "Sound editing", "Mixing", "Foley", "Voice design", "Audio post-production"]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" href="/fonts/sdn-stencil-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -95,6 +98,7 @@
   <div class="hero-inner">
     <p class="hero-tag" data-en="Sound Designer · Sound Editor · Mixer" data-fr="Sound Designer · Monteur Son · Mixer" data-es="Sound Designer · Editor de Sonido · Mixer">Sound Designer · Sound Editor · Mixer</p>
     <h1 data-en="Welcome" data-fr="Bienvenue" data-es="Bienvenido">Welcome</h1>
+    <p class="hero-sub" data-en="Sound design, editing and mixing for animation series and short films." data-fr="Sound design, montage son et mixage pour séries d&#x27;animation et courts métrages." data-es="Diseño sonoro, montaje y mezcla para series de animación y cortometrajes.">Sound design, editing and mixing for animation series and short films.</p>
     <div class="hero-cta">
       <a class="btn btn-red" href="#contact" data-en="Work together" data-fr="Travailler ensemble" data-es="Trabajar juntos">Work together</a>
       <a class="btn btn-ghost" href="#works"><span data-en="See my work" data-fr="Voir mes projets" data-es="Ver mis trabajos">See my work</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -127,7 +131,7 @@
       <button type="button" class="player-start" id="player-start" aria-label="Play DIGITAL CIRCUS: SIDESHOW - Ep 1 - The Train One"><svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg></button>
     </div>
     <div class="player-meta">
-      <h3 id="player-title">DIGITAL CIRCUS: SIDESHOW - Ep 1 - The Train One</h3>
+      <div class="pm-head"><p id="player-show" class="player-show">Digital Circus: Sideshow</p><h3 id="player-title">Ep 1 · The Train One</h3></div>
       <p id="player-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</p>
     </div>
 
@@ -143,294 +147,336 @@
       <li class="pl-item" data-cat="reel" data-group="">
         <button type="button" class="pl-btn" data-src="yt:Cs5U4noLgGo" data-big="https://i.ytimg.com/vi/Cs5U4noLgGo/maxresdefault.jpg" data-role="reel">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/Cs5U4noLgGo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">SDN Showreel</span>
+          <span class="pl-show" data-en="SDN" data-fr="SDN" data-es="SDN">SDN</span>
+          <span class="pl-title" data-en="Showreel" data-fr="Showreel" data-es="Showreel">Showreel</span>
           <span class="pl-role" data-en="Showreel" data-fr="Showreel" data-es="Showreel">Showreel</span>
         </button>
       </li>
       <li class="pl-item is-current" data-cat="series" data-group="tadc">
         <button type="button" class="pl-btn" data-src="yt:HiV4mL3h-eg" data-big="https://i.ytimg.com/vi/HiV4mL3h-eg/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/HiV4mL3h-eg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">DIGITAL CIRCUS: SIDESHOW - Ep 1 - The Train One</span>
+          <span class="pl-show" data-en="Digital Circus: Sideshow" data-fr="Digital Circus: Sideshow" data-es="Digital Circus: Sideshow">Digital Circus: Sideshow</span>
+          <span class="pl-title" data-en="Ep 1 · The Train One" data-fr="Ep 1 · The Train One" data-es="Ep 1 · The Train One">Ep 1 · The Train One</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:HfaO94_KZ3c" data-big="https://i.ytimg.com/vi/HfaO94_KZ3c/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/HfaO94_KZ3c/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">The Fall of the Last Zulu King</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="The Fall of the Last Zulu King" data-fr="The Fall of the Last Zulu King" data-es="The Fall of the Last Zulu King">The Fall of the Last Zulu King</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kog">
         <button type="button" class="pl-btn" data-src="yt:vluX-LA1Vc8" data-big="https://i.ytimg.com/vi/vluX-LA1Vc8/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/vluX-LA1Vc8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">THE KNIGHTS OF GUINEVERE - EP 2: The wolves prowl</span>
+          <span class="pl-show" data-en="The Knights of Guinevere" data-fr="The Knights of Guinevere" data-es="The Knights of Guinevere">The Knights of Guinevere</span>
+          <span class="pl-title" data-en="Ep 2 · The Wolves Prowl" data-fr="Ep 2 · The Wolves Prowl" data-es="Ep 2 · The Wolves Prowl">Ep 2 · The Wolves Prowl</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:RSIsGomGZcc" data-big="https://i.ytimg.com/vi/RSIsGomGZcc/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/RSIsGomGZcc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">The Bloody Origins of the Number Zero</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="The Bloody Origins of the Number Zero" data-fr="The Bloody Origins of the Number Zero" data-es="The Bloody Origins of the Number Zero">The Bloody Origins of the Number Zero</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:Cyl3X88KEgg" data-big="https://i.ytimg.com/vi/Cyl3X88KEgg/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/Cyl3X88KEgg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">Why Humanity Will Never Leave The Solar System</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="Why Humanity Will Never Leave the Solar System" data-fr="Why Humanity Will Never Leave the Solar System" data-es="Why Humanity Will Never Leave the Solar System">Why Humanity Will Never Leave the Solar System</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="tadc">
         <button type="button" class="pl-btn" data-src="yt:PVy-bcTsO8A" data-big="https://i.ytimg.com/vi/PVy-bcTsO8A/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/PVy-bcTsO8A/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">THE AMAZING DIGITAL CIRCUS - Ep 9 : Souvenirs</span>
+          <span class="pl-show" data-en="The Amazing Digital Circus" data-fr="The Amazing Digital Circus" data-es="The Amazing Digital Circus">The Amazing Digital Circus</span>
+          <span class="pl-title" data-en="Ep 9 · Souvenirs" data-fr="Ep 9 · Souvenirs" data-es="Ep 9 · Souvenirs">Ep 9 · Souvenirs</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="tadc">
         <button type="button" class="pl-btn" data-src="yt:DMNlzf8PiEM" data-big="https://i.ytimg.com/vi/DMNlzf8PiEM/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/DMNlzf8PiEM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">THE AMAZING DIGITAL CIRCUS - Ep 8 : hjsakldfhl</span>
+          <span class="pl-show" data-en="The Amazing Digital Circus" data-fr="The Amazing Digital Circus" data-es="The Amazing Digital Circus">The Amazing Digital Circus</span>
+          <span class="pl-title" data-en="Ep 8 · hjsakldfhl" data-fr="Ep 8 · hjsakldfhl" data-es="Ep 8 · hjsakldfhl">Ep 8 · hjsakldfhl</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:Mo1A45ShcMo" data-big="https://i.ytimg.com/vi/Mo1A45ShcMo/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/Mo1A45ShcMo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">You&#x27;re More Stressed Than Ever - Let&#x27;s Change That</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="You&#x27;re More Stressed Than Ever, Let&#x27;s Change That" data-fr="You&#x27;re More Stressed Than Ever, Let&#x27;s Change That" data-es="You&#x27;re More Stressed Than Ever, Let&#x27;s Change That">You&#x27;re More Stressed Than Ever, Let&#x27;s Change That</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:_zfN9wnPvU0" data-big="https://i.ytimg.com/vi/_zfN9wnPvU0/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/_zfN9wnPvU0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">AI Slop Is Destroying The Internet</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="AI Slop Is Destroying the Internet" data-fr="AI Slop Is Destroying the Internet" data-es="AI Slop Is Destroying the Internet">AI Slop Is Destroying the Internet</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:gtDKKJq9u30" data-big="https://i.ytimg.com/vi/gtDKKJq9u30/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/gtDKKJq9u30/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">The Dumbest Animal Alive</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="The Dumbest Animal Alive" data-fr="The Dumbest Animal Alive" data-es="The Dumbest Animal Alive">The Dumbest Animal Alive</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="kurz">
         <button type="button" class="pl-btn" data-src="yt:u4LUix-BU0s" data-big="https://i.ytimg.com/vi/u4LUix-BU0s/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/u4LUix-BU0s/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">The Drug To Master Reality</span>
+          <span class="pl-show" data-en="Kurzgesagt" data-fr="Kurzgesagt" data-es="Kurzgesagt">Kurzgesagt</span>
+          <span class="pl-title" data-en="The Drug to Master Reality" data-fr="The Drug to Master Reality" data-es="The Drug to Master Reality">The Drug to Master Reality</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="film" data-group="">
         <button type="button" class="pl-btn" data-src="yt:LD1Rxd7RI34" data-big="https://i.ytimg.com/vi/LD1Rxd7RI34/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/LD1Rxd7RI34/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">CGI Animated Short Film: &quot;THE CURSED BOUNTY&quot;</span>
+          <span class="pl-show" data-en="Short film" data-fr="Court métrage" data-es="Cortometraje">Short film</span>
+          <span class="pl-title" data-en="The Cursed Bounty" data-fr="The Cursed Bounty" data-es="The Cursed Bounty">The Cursed Bounty</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="film" data-group="">
         <button type="button" class="pl-btn" data-src="yt:jekwdsDmEbI" data-big="https://i.ytimg.com/vi/jekwdsDmEbI/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/jekwdsDmEbI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">2023 GRADUATION FILM // EXODE // ARTFX OFFICIAL</span>
+          <span class="pl-show" data-en="ArtFX 2023" data-fr="ArtFX 2023" data-es="ArtFX 2023">ArtFX 2023</span>
+          <span class="pl-title" data-en="Exode" data-fr="Exode" data-es="Exode">Exode</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="film" data-group="">
         <button type="button" class="pl-btn" data-src="yt:-EK7fd3Y-98" data-big="https://i.ytimg.com/vi/-EK7fd3Y-98/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/-EK7fd3Y-98/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">2023 GRADUATION FILM // KAIJU KID // ARTFX OFFICIAL</span>
+          <span class="pl-show" data-en="ArtFX 2023" data-fr="ArtFX 2023" data-es="ArtFX 2023">ArtFX 2023</span>
+          <span class="pl-title" data-en="Kaiju Kid" data-fr="Kaiju Kid" data-es="Kaiju Kid">Kaiju Kid</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="film" data-group="">
         <button type="button" class="pl-btn" data-src="yt:N-hO79ecWd8" data-big="https://i.ytimg.com/vi/N-hO79ecWd8/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/N-hO79ecWd8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">2023 GRADUATION FILM // LE CHANT DE ROME // ARTFX OFFICIAL</span>
+          <span class="pl-show" data-en="ArtFX 2023" data-fr="ArtFX 2023" data-es="ArtFX 2023">ArtFX 2023</span>
+          <span class="pl-title" data-en="Le Chant de Rome" data-fr="Le Chant de Rome" data-es="Le Chant de Rome">Le Chant de Rome</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="tadc">
         <button type="button" class="pl-btn" data-src="pl:PLHovnlOusNLgvAbnxluXCVB3KLj8e4QB-|HwAPLk_sQ3w" data-big="https://i.ytimg.com/vi/HwAPLk_sQ3w/maxresdefault.jpg" data-role="sd">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/HwAPLk_sQ3w/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">The Amazing Digital Circus, playlist</span>
+          <span class="pl-show" data-en="The Amazing Digital Circus" data-fr="The Amazing Digital Circus" data-es="The Amazing Digital Circus">The Amazing Digital Circus</span>
+          <span class="pl-title" data-en="Full playlist" data-fr="Playlist complète" data-es="Lista completa">Full playlist</span>
           <span class="pl-role" data-en="Sound design · Sound editing · Foley" data-fr="Sound design · Montage son · Bruitage" data-es="Sound design · Montaje de sonido · Foley">Sound design · Sound editing · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="">
         <button type="button" class="pl-btn" data-src="yt:-JgLoItHofA" data-big="https://i.ytimg.com/vi/-JgLoItHofA/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/-JgLoItHofA/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">Monster Shaker</span>
+          <span class="pl-show" data-en="Animated series" data-fr="Série animée" data-es="Serie animada">Animated series</span>
+          <span class="pl-title" data-en="Monster Shaker" data-fr="Monster Shaker" data-es="Monster Shaker">Monster Shaker</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="">
         <button type="button" class="pl-btn" data-src="yt:krk-F7RybLM" data-big="https://i.ytimg.com/vi/krk-F7RybLM/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/krk-F7RybLM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">SamSam</span>
+          <span class="pl-show" data-en="Animated series" data-fr="Série animée" data-es="Serie animada">Animated series</span>
+          <span class="pl-title" data-en="SamSam" data-fr="SamSam" data-es="SamSam">SamSam</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="">
         <button type="button" class="pl-btn" data-src="yt:_Lk1UNamaCc" data-big="https://i.ytimg.com/vi/_Lk1UNamaCc/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/_Lk1UNamaCc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">T&#x27;choupi</span>
+          <span class="pl-show" data-en="Animated series" data-fr="Série animée" data-es="Serie animada">Animated series</span>
+          <span class="pl-title" data-en="T&#x27;choupi" data-fr="T&#x27;choupi" data-es="T&#x27;choupi">T&#x27;choupi</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="">
         <button type="button" class="pl-btn" data-src="yt:UhFMnS_0jWo" data-big="https://i.ytimg.com/vi/UhFMnS_0jWo/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/UhFMnS_0jWo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">Il était une fois... Ces drôles d&#x27;objets</span>
+          <span class="pl-show" data-en="Animated series" data-fr="Série animée" data-es="Serie animada">Animated series</span>
+          <span class="pl-title" data-en="Il était une fois... Ces drôles d&#x27;objets" data-fr="Il était une fois... Ces drôles d&#x27;objets" data-es="Il était une fois... Ces drôles d&#x27;objets">Il était une fois... Ces drôles d&#x27;objets</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="series" data-group="">
         <button type="button" class="pl-btn" data-src="yt:osjnYjgNg_E" data-big="https://i.ytimg.com/vi/osjnYjgNg_E/maxresdefault.jpg" data-role="ed">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/osjnYjgNg_E/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">Oum le dauphin blanc</span>
+          <span class="pl-show" data-en="Animated series" data-fr="Série animée" data-es="Serie animada">Animated series</span>
+          <span class="pl-title" data-en="Oum le dauphin blanc" data-fr="Oum le dauphin blanc" data-es="Oum le dauphin blanc">Oum le dauphin blanc</span>
           <span class="pl-role" data-en="Sound editing · Sound design · Foley" data-fr="Montage son · Sound design · Bruitage" data-es="Montaje de sonido · Sound design · Foley">Sound editing · Sound design · Foley</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:M5D6VsTLlzo" data-big="https://i.ytimg.com/vi/M5D6VsTLlzo/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/M5D6VsTLlzo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Avatar Element Animation | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Avatar Element Animation" data-fr="Avatar Element Animation" data-es="Avatar Element Animation">Avatar Element Animation</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:2xX0atMADaM" data-big="https://i.ytimg.com/vi/2xX0atMADaM/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/2xX0atMADaM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - SH88 Fight Animation | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="SH88 Fight Animation" data-fr="SH88 Fight Animation" data-es="SH88 Fight Animation">SH88 Fight Animation</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:A6ex8pxxx-M" data-big="https://i.ytimg.com/vi/A6ex8pxxx-M/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/A6ex8pxxx-M/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Fog Hill of Five Elements - Xuan vs Wrath | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Fog Hill of Five Elements · Xuan vs Wrath" data-fr="Fog Hill of Five Elements · Xuan vs Wrath" data-es="Fog Hill of Five Elements · Xuan vs Wrath">Fog Hill of Five Elements · Xuan vs Wrath</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:m7QCPLWoCnU" data-big="https://i.ytimg.com/vi/m7QCPLWoCnU/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/m7QCPLWoCnU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] : Azuki Elementals ✦ | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Azuki Elementals" data-fr="Azuki Elementals" data-es="Azuki Elementals">Azuki Elementals</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:Ch8_0jbq-pM" data-big="https://i.ytimg.com/vi/Ch8_0jbq-pM/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/Ch8_0jbq-pM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Warhammer 40k : Space Marine II Trailer | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Warhammer 40k: Space Marine II · Trailer" data-fr="Warhammer 40k: Space Marine II · Trailer" data-es="Warhammer 40k: Space Marine II · Trailer">Warhammer 40k: Space Marine II · Trailer</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:TWV4JJz8al4" data-big="https://i.ytimg.com/vi/TWV4JJz8al4/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/TWV4JJz8al4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Dear Alice - Solar Punk | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Dear Alice · Solar Punk" data-fr="Dear Alice · Solar Punk" data-es="Dear Alice · Solar Punk">Dear Alice · Solar Punk</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:RhWfN_HdUKk" data-big="https://i.ytimg.com/vi/RhWfN_HdUKk/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/RhWfN_HdUKk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] : Elden Ring Cutscene - Margit, the Fell Omen | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Elden Ring · Margit, the Fell Omen" data-fr="Elden Ring · Margit, the Fell Omen" data-es="Elden Ring · Margit, the Fell Omen">Elden Ring · Margit, the Fell Omen</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:pO4Vtjf47QY" data-big="https://i.ytimg.com/vi/pO4Vtjf47QY/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/pO4Vtjf47QY/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[MAKING OF] : Elden Ring Cutscene - Margit, the Fell Omen | HD</span>
+          <span class="pl-show" data-en="Making of" data-fr="Making of" data-es="Making of">Making of</span>
+          <span class="pl-title" data-en="Elden Ring · Margit, the Fell Omen" data-fr="Elden Ring · Margit, the Fell Omen" data-es="Elden Ring · Margit, the Fell Omen">Elden Ring · Margit, the Fell Omen</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:SYRfZyFg74g" data-big="https://i.ytimg.com/vi/SYRfZyFg74g/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/SYRfZyFg74g/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Combat Pratice | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Combat Practice" data-fr="Combat Practice" data-es="Combat Practice">Combat Practice</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:CrwQrwWGbvE" data-big="https://i.ytimg.com/vi/CrwQrwWGbvE/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/CrwQrwWGbvE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Fiddlesticks : Terror in Demacia | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Fiddlesticks · Terror in Demacia" data-fr="Fiddlesticks · Terror in Demacia" data-es="Fiddlesticks · Terror in Demacia">Fiddlesticks · Terror in Demacia</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:jNNPCLM9TIU" data-big="https://i.ytimg.com/vi/jNNPCLM9TIU/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/jNNPCLM9TIU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] : ARCANE - Vi vs. Sevika (Bar Fight) | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Arcane · Vi vs Sevika" data-fr="Arcane · Vi vs Sevika" data-es="Arcane · Vi vs Sevika">Arcane · Vi vs Sevika</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:4xWi8JOU0H8" data-big="https://i.ytimg.com/vi/4xWi8JOU0H8/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/4xWi8JOU0H8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] ARCANE - Vi &amp; Jayce VS Chemtanks | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Arcane · Vi &amp; Jayce vs Chemtanks" data-fr="Arcane · Vi &amp; Jayce vs Chemtanks" data-es="Arcane · Vi &amp; Jayce vs Chemtanks">Arcane · Vi &amp; Jayce vs Chemtanks</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="vimeo:833579262" data-big="https://vumbnail.com/833579262_large.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://vumbnail.com/833579262.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] DEMON SLAYER - Hinokami Kagura: Sun Halo Dragon Head Dance | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Demon Slayer · Hinokami Kagura" data-fr="Demon Slayer · Hinokami Kagura" data-es="Demon Slayer · Hinokami Kagura">Demon Slayer · Hinokami Kagura</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:TcXx_h9gHjQ" data-big="https://i.ytimg.com/vi/TcXx_h9gHjQ/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/TcXx_h9gHjQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - ChatGPT | The Intelligence Age | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="ChatGPT · The Intelligence Age" data-fr="ChatGPT · The Intelligence Age" data-es="ChatGPT · The Intelligence Age">ChatGPT · The Intelligence Age</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:JeljVEwVf_U" data-big="https://i.ytimg.com/vi/JeljVEwVf_U/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/JeljVEwVf_U/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - RIOT Character Effects - UNREAL | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Riot · Character Effects" data-fr="Riot · Character Effects" data-es="Riot · Character Effects">Riot · Character Effects</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:du1QDlI5iG8" data-big="https://i.ytimg.com/vi/du1QDlI5iG8/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/du1QDlI5iG8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] : CATACLYSM TRAILER | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Cataclysm · Trailer" data-fr="Cataclysm · Trailer" data-es="Cataclysm · Trailer">Cataclysm · Trailer</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:n-jrzXM3oEc" data-big="https://i.ytimg.com/vi/n-jrzXM3oEc/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/n-jrzXM3oEc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] : The Whizzbanger - hyper | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="The Whizzbanger · Hyper" data-fr="The Whizzbanger · Hyper" data-es="The Whizzbanger · Hyper">The Whizzbanger · Hyper</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:y5MI_OH_9_k" data-big="https://i.ytimg.com/vi/y5MI_OH_9_k/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/y5MI_OH_9_k/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] : NIDHOGG - God Of War Ragnarök | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="God of War Ragnarök · Nidhogg" data-fr="God of War Ragnarök · Nidhogg" data-es="God of War Ragnarök · Nidhogg">God of War Ragnarök · Nidhogg</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:UISazGs1WlI" data-big="https://i.ytimg.com/vi/UISazGs1WlI/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/UISazGs1WlI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Documentary : Orcas Hunt | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Documentary · Orca Hunt" data-fr="Documentary · Orca Hunt" data-es="Documentary · Orca Hunt">Documentary · Orca Hunt</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
       <li class="pl-item" data-cat="resound" data-group="">
         <button type="button" class="pl-btn" data-src="yt:AsWoE0Nzs3w" data-big="https://i.ytimg.com/vi/AsWoE0Nzs3w/maxresdefault.jpg" data-role="rs">
           <span class="pl-thumb"><img src="https://i.ytimg.com/vi/AsWoE0Nzs3w/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="pl-sweep" aria-hidden="true"></span><span class="pl-now" data-en="Now playing" data-fr="En lecture" data-es="Reproduciendo">Now playing</span></span>
-          <span class="pl-title">[RE-SOUND] - Documentary : Nasturtium tring to eat | HD</span>
+          <span class="pl-show" data-en="Re-Sound" data-fr="Re-Sound" data-es="Re-Sound">Re-Sound</span>
+          <span class="pl-title" data-en="Documentary · Nasturtium Trying to Eat" data-fr="Documentary · Nasturtium Trying to Eat" data-es="Documentary · Nasturtium Trying to Eat">Documentary · Nasturtium Trying to Eat</span>
           <span class="pl-role" data-en="Re-Sound · Sound design, editing, mixing" data-fr="Re-Sound · Sound design, montage, mixage" data-es="Re-Sound · Sound design, montaje, mezcla">Re-Sound · Sound design, editing, mixing</span>
         </button>
       </li>
@@ -447,7 +493,6 @@
     <figure class="about-photo">
       <div class="about-shot">
         <img src="img/sdn-studio.webp" alt="SDN in the studio" data-alt-en="SDN in the studio" data-alt-fr="SDN au studio" data-alt-es="SDN en el estudio" width="800" height="1000" loading="lazy">
-        <span class="vf-rec" aria-hidden="true">REC</span>
       </div>
       <span class="vf vf-tl" aria-hidden="true"></span><span class="vf vf-tr" aria-hidden="true"></span><span class="vf vf-bl" aria-hidden="true"></span><span class="vf vf-br" aria-hidden="true"></span>
     </figure>
@@ -466,14 +511,14 @@
         <li><span class="yr">2025</span><span class="pt" data-en="&lt;strong&gt;Collaboration with Epic Mountain&lt;/strong&gt; and independent projects" data-fr="&lt;strong&gt;Collaboration avec Epic Mountain&lt;/strong&gt; et des projets indépendants" data-es="&lt;strong&gt;Colaboración con Epic Mountain&lt;/strong&gt; y proyectos independientes"><strong>Collaboration with Epic Mountain</strong> and independent projects</span></li>
       </ol>
 
-      <dl class="gear">
+    </div>
+    <dl class="gear">
         <div><dt>DAW</dt><dd>Pro Tools, Reaper, Ableton</dd></div>
         <div><dt data-en="Monitoring" data-fr="Écoute" data-es="Monitorización">Monitoring</dt><dd>Adam Audio 5.1</dd></div>
         <div><dt data-en="Microphones" data-fr="Micros" data-es="Micrófonos">Microphones</dt><dd>AKG C414, Shure SM7B, RØDE NTG5, Sennheiser MKH 416</dd></div>
         <div><dt>Interface</dt><dd>Scarlett 18i20 3rd Gen</dd></div>
         <div><dt>Plugins</dt><dd>FabFilter, iZotope RX, NUGEN, Soundtoys</dd></div>
-      </dl>
-    </div>
+    </dl>
   </div>
 </section>
 
@@ -633,12 +678,10 @@
   <div class="shelf">
     <div class="shelf-head">
       <h3 id="shelf-series" data-en="Series" data-fr="Séries" data-es="Series">Series</h3>
-      <div class="shelf-nav">
-        <button type="button" class="icon-btn" data-shelf="-1" aria-label="Previous" data-al-en="Previous" data-al-fr="Précédent" data-al-es="Anterior"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-        <button type="button" class="icon-btn" data-shelf="1" aria-label="Next" data-al-en="Next" data-al-fr="Suivant" data-al-es="Siguiente"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      </div>
     </div>
-    <ul class="shelf-row" aria-labelledby="shelf-series" tabindex="0">
+    <div class="shelf-view" data-dir="right">
+      <div class="shelf-track">
+        <ul class="shelf-row" aria-labelledby="shelf-series">
         <li><img src="img/arcane.webp" alt="" width="400" height="600" loading="lazy"><span>Arcane</span></li>
         <li><img src="img/cyberpunk-edgerunners.webp" alt="" width="400" height="600" loading="lazy"><span>Cyberpunk: Edgerunners</span></li>
         <li><img src="img/chernobyl.webp" alt="" width="400" height="600" loading="lazy"><span>Chernobyl</span></li>
@@ -664,17 +707,44 @@
         <li><img src="img/mob-psycho-100.webp" alt="" width="400" height="600" loading="lazy"><span>Mob Psycho 100</span></li>
         <li><img src="img/a-knight-of-the-seven-kingdoms.webp" alt="" width="400" height="600" loading="lazy"><span>A Knight of the Seven Kingdoms</span></li>
         <li><img src="img/castlevania.webp" alt="" width="400" height="600" loading="lazy"><span>Castlevania</span></li>
-    </ul>
+        </ul>
+        <ul class="shelf-row shelf-clone" aria-hidden="true">
+        <li aria-hidden="true"><img src="img/arcane.webp" alt="" width="400" height="600" loading="lazy"><span>Arcane</span></li>
+        <li aria-hidden="true"><img src="img/cyberpunk-edgerunners.webp" alt="" width="400" height="600" loading="lazy"><span>Cyberpunk: Edgerunners</span></li>
+        <li aria-hidden="true"><img src="img/chernobyl.webp" alt="" width="400" height="600" loading="lazy"><span>Chernobyl</span></li>
+        <li aria-hidden="true"><img src="img/adventure-time.webp" alt="" width="400" height="600" loading="lazy"><span>Adventure Time</span></li>
+        <li aria-hidden="true"><img src="img/rick-and-morty.webp" alt="" width="400" height="600" loading="lazy"><span>Rick and Morty</span></li>
+        <li aria-hidden="true"><img src="img/le-college-noir.webp" alt="" width="400" height="600" loading="lazy"><span>Le Collège Noir</span></li>
+        <li aria-hidden="true"><img src="img/fullmetal-alchemist.webp" alt="" width="400" height="600" loading="lazy"><span>Fullmetal Alchemist</span></li>
+        <li aria-hidden="true"><img src="img/il-etait-une-fois-la-vie.webp" alt="" width="400" height="600" loading="lazy"><span>Il était une fois... La Vie</span></li>
+        <li aria-hidden="true"><img src="img/one-punch-man.webp" alt="" width="400" height="600" loading="lazy"><span>One Punch Man</span></li>
+        <li aria-hidden="true"><img src="img/demon-slayer-infinity-castle.webp" alt="" width="400" height="600" loading="lazy"><span>Demon Slayer: Infinity Castle</span></li>
+        <li aria-hidden="true"><img src="img/frieren-beyond-the-journey-s-end.webp" alt="" width="400" height="600" loading="lazy"><span>Frieren: Beyond the Journey&#x27;s End</span></li>
+        <li aria-hidden="true"><img src="img/the-amazing-world-of-gumball.webp" alt="" width="400" height="600" loading="lazy"><span>The Amazing World of Gumball</span></li>
+        <li aria-hidden="true"><img src="img/gravity-falls.webp" alt="" width="400" height="600" loading="lazy"><span>Gravity Falls</span></li>
+        <li aria-hidden="true"><img src="img/dragon-hunters.webp" alt="" width="400" height="600" loading="lazy"><span>Dragon Hunters</span></li>
+        <li aria-hidden="true"><img src="img/wakfu.webp" alt="" width="400" height="600" loading="lazy"><span>Wakfu</span></li>
+        <li aria-hidden="true"><img src="img/avatar-the-last-airbender.webp" alt="" width="400" height="600" loading="lazy"><span>Avatar: The Last Airbender</span></li>
+        <li aria-hidden="true"><img src="img/samurai-jack.webp" alt="" width="400" height="600" loading="lazy"><span>Samurai Jack</span></li>
+        <li aria-hidden="true"><img src="img/secret-level.webp" alt="" width="400" height="600" loading="lazy"><span>Secret Level</span></li>
+        <li aria-hidden="true"><img src="img/love-death-robots.webp" alt="" width="400" height="600" loading="lazy"><span>Love, Death + Robots</span></li>
+        <li aria-hidden="true"><img src="img/primal.webp" alt="" width="400" height="600" loading="lazy"><span>Primal</span></li>
+        <li aria-hidden="true"><img src="img/astartes.webp" alt="" width="400" height="600" loading="lazy"><span>Astartes</span></li>
+        <li aria-hidden="true"><img src="img/breaking-bad.webp" alt="" width="400" height="600" loading="lazy"><span>Breaking Bad</span></li>
+        <li aria-hidden="true"><img src="img/mob-psycho-100.webp" alt="" width="400" height="600" loading="lazy"><span>Mob Psycho 100</span></li>
+        <li aria-hidden="true"><img src="img/a-knight-of-the-seven-kingdoms.webp" alt="" width="400" height="600" loading="lazy"><span>A Knight of the Seven Kingdoms</span></li>
+        <li aria-hidden="true"><img src="img/castlevania.webp" alt="" width="400" height="600" loading="lazy"><span>Castlevania</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
   <div class="shelf">
     <div class="shelf-head">
       <h3 id="shelf-films" data-en="Films" data-fr="Films" data-es="Películas">Films</h3>
-      <div class="shelf-nav">
-        <button type="button" class="icon-btn" data-shelf="-1" aria-label="Previous" data-al-en="Previous" data-al-fr="Précédent" data-al-es="Anterior"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-        <button type="button" class="icon-btn" data-shelf="1" aria-label="Next" data-al-en="Next" data-al-fr="Suivant" data-al-es="Siguiente"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      </div>
     </div>
-    <ul class="shelf-row" aria-labelledby="shelf-films" tabindex="0">
+    <div class="shelf-view" data-dir="left">
+      <div class="shelf-track">
+        <ul class="shelf-row" aria-labelledby="shelf-films">
         <li><img src="img/blade-runner-2049.webp" alt="" width="400" height="600" loading="lazy"><span>Blade Runner 2049</span></li>
         <li><img src="img/mad-max-fury-road.webp" alt="" width="400" height="600" loading="lazy"><span>Mad Max: Fury Road</span></li>
         <li><img src="img/interstellar.webp" alt="" width="400" height="600" loading="lazy"><span>Interstellar</span></li>
@@ -725,17 +795,69 @@
         <li><img src="img/a-quiet-place.webp" alt="" width="400" height="600" loading="lazy"><span>A Quiet Place</span></li>
         <li><img src="img/gravity.webp" alt="" width="400" height="600" loading="lazy"><span>Gravity</span></li>
         <li><img src="img/the-northman.webp" alt="" width="400" height="600" loading="lazy"><span>The Northman</span></li>
-    </ul>
+        </ul>
+        <ul class="shelf-row shelf-clone" aria-hidden="true">
+        <li aria-hidden="true"><img src="img/blade-runner-2049.webp" alt="" width="400" height="600" loading="lazy"><span>Blade Runner 2049</span></li>
+        <li aria-hidden="true"><img src="img/mad-max-fury-road.webp" alt="" width="400" height="600" loading="lazy"><span>Mad Max: Fury Road</span></li>
+        <li aria-hidden="true"><img src="img/interstellar.webp" alt="" width="400" height="600" loading="lazy"><span>Interstellar</span></li>
+        <li aria-hidden="true"><img src="img/akira.webp" alt="" width="400" height="600" loading="lazy"><span>Akira</span></li>
+        <li aria-hidden="true"><img src="img/ghost-in-the-shell.webp" alt="" width="400" height="600" loading="lazy"><span>Ghost in the Shell</span></li>
+        <li aria-hidden="true"><img src="img/the-thing.webp" alt="" width="400" height="600" loading="lazy"><span>The Thing</span></li>
+        <li aria-hidden="true"><img src="img/the-lord-of-the-rings.webp" alt="" width="400" height="600" loading="lazy"><span>The Lord of the Rings</span></li>
+        <li aria-hidden="true"><img src="img/arrival.webp" alt="" width="400" height="600" loading="lazy"><span>Arrival</span></li>
+        <li aria-hidden="true"><img src="img/how-to-train-your-dragon.webp" alt="" width="400" height="600" loading="lazy"><span>How to Train Your Dragon</span></li>
+        <li aria-hidden="true"><img src="img/big-hero-6.webp" alt="" width="400" height="600" loading="lazy"><span>Big Hero 6</span></li>
+        <li aria-hidden="true"><img src="img/walle.webp" alt="" width="400" height="600" loading="lazy"><span>WALL·E</span></li>
+        <li aria-hidden="true"><img src="img/jurassic-park.webp" alt="" width="400" height="600" loading="lazy"><span>Jurassic Park</span></li>
+        <li aria-hidden="true"><img src="img/princess-mononoke.webp" alt="" width="400" height="600" loading="lazy"><span>Princess Mononoke</span></li>
+        <li aria-hidden="true"><img src="img/ratatouille.webp" alt="" width="400" height="600" loading="lazy"><span>Ratatouille</span></li>
+        <li aria-hidden="true"><img src="img/the-incredibles.webp" alt="" width="400" height="600" loading="lazy"><span>The Incredibles</span></li>
+        <li aria-hidden="true"><img src="img/kung-fu-panda.webp" alt="" width="400" height="600" loading="lazy"><span>Kung Fu Panda</span></li>
+        <li aria-hidden="true"><img src="img/brother-bear.webp" alt="" width="400" height="600" loading="lazy"><span>Brother Bear</span></li>
+        <li aria-hidden="true"><img src="img/atlantis-the-lost-empire.webp" alt="" width="400" height="600" loading="lazy"><span>Atlantis: The Lost Empire</span></li>
+        <li aria-hidden="true"><img src="img/treasure-planet.webp" alt="" width="400" height="600" loading="lazy"><span>Treasure Planet</span></li>
+        <li aria-hidden="true"><img src="img/the-iron-giant.webp" alt="" width="400" height="600" loading="lazy"><span>The Iron Giant</span></li>
+        <li aria-hidden="true"><img src="img/avatar.webp" alt="" width="400" height="600" loading="lazy"><span>Avatar</span></li>
+        <li aria-hidden="true"><img src="img/pirates-des-caraibes.webp" alt="" width="400" height="600" loading="lazy"><span>Pirates des Caraïbes</span></li>
+        <li aria-hidden="true"><img src="img/spider-man.webp" alt="" width="400" height="600" loading="lazy"><span>Spider-Man</span></li>
+        <li aria-hidden="true"><img src="img/alien.webp" alt="" width="400" height="600" loading="lazy"><span>Alien</span></li>
+        <li aria-hidden="true"><img src="img/godzilla.webp" alt="" width="400" height="600" loading="lazy"><span>Godzilla</span></li>
+        <li aria-hidden="true"><img src="img/pacific-rim.webp" alt="" width="400" height="600" loading="lazy"><span>Pacific Rim</span></li>
+        <li aria-hidden="true"><img src="img/predator-killer-of-killers.webp" alt="" width="400" height="600" loading="lazy"><span>Predator: Killer of Killers</span></li>
+        <li aria-hidden="true"><img src="img/9.webp" alt="" width="400" height="600" loading="lazy"><span>9</span></li>
+        <li aria-hidden="true"><img src="img/puss-in-boots-the-last-wish.webp" alt="" width="400" height="600" loading="lazy"><span>Puss in Boots: The Last Wish</span></li>
+        <li aria-hidden="true"><img src="img/rango.webp" alt="" width="400" height="600" loading="lazy"><span>Rango</span></li>
+        <li aria-hidden="true"><img src="img/nausicaa-of-the-valley-of-the-wind.webp" alt="" width="400" height="600" loading="lazy"><span>Nausicaä of the Valley of the Wind</span></li>
+        <li aria-hidden="true"><img src="img/train-to-busan.webp" alt="" width="400" height="600" loading="lazy"><span>Train to Busan</span></li>
+        <li aria-hidden="true"><img src="img/rec.webp" alt="" width="400" height="600" loading="lazy"><span>[REC]</span></li>
+        <li aria-hidden="true"><img src="img/dune.webp" alt="" width="400" height="600" loading="lazy"><span>Dune</span></li>
+        <li aria-hidden="true"><img src="img/dunkirk.webp" alt="" width="400" height="600" loading="lazy"><span>Dunkirk</span></li>
+        <li aria-hidden="true"><img src="img/saving-private-ryan.webp" alt="" width="400" height="600" loading="lazy"><span>Saving Private Ryan</span></li>
+        <li aria-hidden="true"><img src="img/star-wars.webp" alt="" width="400" height="600" loading="lazy"><span>Star Wars</span></li>
+        <li aria-hidden="true"><img src="img/everything-everywhere-all-at-once.webp" alt="" width="400" height="600" loading="lazy"><span>Everything Everywhere All at Once</span></li>
+        <li aria-hidden="true"><img src="img/paprika.webp" alt="" width="400" height="600" loading="lazy"><span>Paprika</span></li>
+        <li aria-hidden="true"><img src="img/memories-of-murder.webp" alt="" width="400" height="600" loading="lazy"><span>Memories of Murder</span></li>
+        <li aria-hidden="true"><img src="img/there-will-be-blood.webp" alt="" width="400" height="600" loading="lazy"><span>There Will Be Blood</span></li>
+        <li aria-hidden="true"><img src="img/no-country-for-old-men.webp" alt="" width="400" height="600" loading="lazy"><span>No Country for Old Men</span></li>
+        <li aria-hidden="true"><img src="img/the-lighthouse.webp" alt="" width="400" height="600" loading="lazy"><span>The Lighthouse</span></li>
+        <li aria-hidden="true"><img src="img/the-revenant.webp" alt="" width="400" height="600" loading="lazy"><span>The Revenant</span></li>
+        <li aria-hidden="true"><img src="img/rashomon.webp" alt="" width="400" height="600" loading="lazy"><span>Rashomon</span></li>
+        <li aria-hidden="true"><img src="img/se7en.webp" alt="" width="400" height="600" loading="lazy"><span>Se7en</span></li>
+        <li aria-hidden="true"><img src="img/ernest-et-celestine.webp" alt="" width="400" height="600" loading="lazy"><span>Ernest et Célestine</span></li>
+        <li aria-hidden="true"><img src="img/a-quiet-place.webp" alt="" width="400" height="600" loading="lazy"><span>A Quiet Place</span></li>
+        <li aria-hidden="true"><img src="img/gravity.webp" alt="" width="400" height="600" loading="lazy"><span>Gravity</span></li>
+        <li aria-hidden="true"><img src="img/the-northman.webp" alt="" width="400" height="600" loading="lazy"><span>The Northman</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
   <div class="shelf">
     <div class="shelf-head">
       <h3 id="shelf-games" data-en="Video games" data-fr="Jeux vidéo" data-es="Videojuegos">Video games</h3>
-      <div class="shelf-nav">
-        <button type="button" class="icon-btn" data-shelf="-1" aria-label="Previous" data-al-en="Previous" data-al-fr="Précédent" data-al-es="Anterior"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-        <button type="button" class="icon-btn" data-shelf="1" aria-label="Next" data-al-en="Next" data-al-fr="Suivant" data-al-es="Siguiente"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      </div>
     </div>
-    <ul class="shelf-row" aria-labelledby="shelf-games" tabindex="0">
+    <div class="shelf-view" data-dir="right">
+      <div class="shelf-track">
+        <ul class="shelf-row" aria-labelledby="shelf-games">
         <li><img src="img/battlefield-1.webp" alt="" width="400" height="600" loading="lazy"><span>Battlefield 1</span></li>
         <li><img src="img/the-witcher-3-wild-hunt.webp" alt="" width="400" height="600" loading="lazy"><span>The Witcher 3: Wild Hunt</span></li>
         <li><img src="img/elden-ring.webp" alt="" width="400" height="600" loading="lazy"><span>Elden Ring</span></li>
@@ -774,7 +896,49 @@
         <li><img src="img/warhammer-40-000-mechanicus.webp" alt="" width="400" height="600" loading="lazy"><span>Warhammer 40,000: Mechanicus</span></li>
         <li><img src="img/hellblade-senua-s-sacrifice.webp" alt="" width="400" height="600" loading="lazy"><span>Hellblade: Senua&#x27;s Sacrifice</span></li>
         <li><img src="img/metro-exodus.webp" alt="" width="400" height="600" loading="lazy"><span>Metro Exodus</span></li>
-    </ul>
+        </ul>
+        <ul class="shelf-row shelf-clone" aria-hidden="true">
+        <li aria-hidden="true"><img src="img/battlefield-1.webp" alt="" width="400" height="600" loading="lazy"><span>Battlefield 1</span></li>
+        <li aria-hidden="true"><img src="img/the-witcher-3-wild-hunt.webp" alt="" width="400" height="600" loading="lazy"><span>The Witcher 3: Wild Hunt</span></li>
+        <li aria-hidden="true"><img src="img/elden-ring.webp" alt="" width="400" height="600" loading="lazy"><span>Elden Ring</span></li>
+        <li aria-hidden="true"><img src="img/god-of-war.webp" alt="" width="400" height="600" loading="lazy"><span>God of War</span></li>
+        <li aria-hidden="true"><img src="img/cyberpunk-2077.webp" alt="" width="400" height="600" loading="lazy"><span>Cyberpunk 2077</span></li>
+        <li aria-hidden="true"><img src="img/hollow-knight.webp" alt="" width="400" height="600" loading="lazy"><span>Hollow Knight</span></li>
+        <li aria-hidden="true"><img src="img/okami-hd.webp" alt="" width="400" height="600" loading="lazy"><span>Okami HD</span></li>
+        <li aria-hidden="true"><img src="img/sekiro-shadows-die-twice.webp" alt="" width="400" height="600" loading="lazy"><span>Sekiro: Shadows Die Twice</span></li>
+        <li aria-hidden="true"><img src="img/darkest-dungeon.webp" alt="" width="400" height="600" loading="lazy"><span>Darkest Dungeon</span></li>
+        <li aria-hidden="true"><img src="img/rayman-legends.webp" alt="" width="400" height="600" loading="lazy"><span>Rayman Legends</span></li>
+        <li aria-hidden="true"><img src="img/cuphead.webp" alt="" width="400" height="600" loading="lazy"><span>Cuphead</span></li>
+        <li aria-hidden="true"><img src="img/monster-hunter-world.webp" alt="" width="400" height="600" loading="lazy"><span>Monster Hunter: World</span></li>
+        <li aria-hidden="true"><img src="img/hades.webp" alt="" width="400" height="600" loading="lazy"><span>Hades</span></li>
+        <li aria-hidden="true"><img src="img/dark-cloud-2.webp" alt="" width="400" height="600" loading="lazy"><span>Dark Cloud 2</span></li>
+        <li aria-hidden="true"><img src="img/the-elder-scrolls-v-skyrim.webp" alt="" width="400" height="600" loading="lazy"><span>The Elder Scrolls V: Skyrim</span></li>
+        <li aria-hidden="true"><img src="img/outer-wilds.webp" alt="" width="400" height="600" loading="lazy"><span>Outer Wilds</span></li>
+        <li aria-hidden="true"><img src="img/ori-and-the-blind-forest.webp" alt="" width="400" height="600" loading="lazy"><span>Ori and the Blind Forest</span></li>
+        <li aria-hidden="true"><img src="img/the-legend-of-zelda-breath-of-the-wild.webp" alt="" width="400" height="600" loading="lazy"><span>The Legend of Zelda: Breath of the Wild</span></li>
+        <li aria-hidden="true"><img src="img/doom-2016.webp" alt="" width="400" height="600" loading="lazy"><span>DOOM (2016)</span></li>
+        <li aria-hidden="true"><img src="img/ghost-of-tsushima.webp" alt="" width="400" height="600" loading="lazy"><span>Ghost of Tsushima</span></li>
+        <li aria-hidden="true"><img src="img/metal-gear-rising-revengeance.webp" alt="" width="400" height="600" loading="lazy"><span>Metal Gear Rising: Revengeance</span></li>
+        <li aria-hidden="true"><img src="img/dead-space.webp" alt="" width="400" height="600" loading="lazy"><span>Dead Space</span></li>
+        <li aria-hidden="true"><img src="img/ready-or-not.webp" alt="" width="400" height="600" loading="lazy"><span>Ready or Not</span></li>
+        <li aria-hidden="true"><img src="img/journey.webp" alt="" width="400" height="600" loading="lazy"><span>Journey</span></li>
+        <li aria-hidden="true"><img src="img/gris.webp" alt="" width="400" height="600" loading="lazy"><span>GRIS</span></li>
+        <li aria-hidden="true"><img src="img/silent-hill-2.webp" alt="" width="400" height="600" loading="lazy"><span>Silent Hill 2</span></li>
+        <li aria-hidden="true"><img src="img/outlast.webp" alt="" width="400" height="600" loading="lazy"><span>Outlast</span></li>
+        <li aria-hidden="true"><img src="img/detroit-become-human.webp" alt="" width="400" height="600" loading="lazy"><span>Detroit: Become Human</span></li>
+        <li aria-hidden="true"><img src="img/warhammer-40-000-dawn-of-war.webp" alt="" width="400" height="600" loading="lazy"><span>Warhammer 40,000: Dawn of War</span></li>
+        <li aria-hidden="true"><img src="img/kunitsu-gami-path-of-the-goddess.webp" alt="" width="400" height="600" loading="lazy"><span>Kunitsu-Gami: Path of the Goddess</span></li>
+        <li aria-hidden="true"><img src="img/helldivers-2.webp" alt="" width="400" height="600" loading="lazy"><span>Helldivers 2</span></li>
+        <li aria-hidden="true"><img src="img/sea-of-thieves.webp" alt="" width="400" height="600" loading="lazy"><span>Sea of Thieves</span></li>
+        <li aria-hidden="true"><img src="img/baldur-s-gate-3.webp" alt="" width="400" height="600" loading="lazy"><span>Baldur&#x27;s Gate 3</span></li>
+        <li aria-hidden="true"><img src="img/frostpunk.webp" alt="" width="400" height="600" loading="lazy"><span>Frostpunk</span></li>
+        <li aria-hidden="true"><img src="img/ixion.webp" alt="" width="400" height="600" loading="lazy"><span>Ixion</span></li>
+        <li aria-hidden="true"><img src="img/warhammer-40-000-mechanicus.webp" alt="" width="400" height="600" loading="lazy"><span>Warhammer 40,000: Mechanicus</span></li>
+        <li aria-hidden="true"><img src="img/hellblade-senua-s-sacrifice.webp" alt="" width="400" height="600" loading="lazy"><span>Hellblade: Senua&#x27;s Sacrifice</span></li>
+        <li aria-hidden="true"><img src="img/metro-exodus.webp" alt="" width="400" height="600" loading="lazy"><span>Metro Exodus</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -835,6 +999,6 @@
   <a href="mentions-legales.html" data-en="Legal notice and privacy" data-fr="Mentions légales et confidentialité" data-es="Aviso legal y privacidad">Legal notice and privacy</a>
 </footer>
 
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=6" defer></script>
 </body>
 </html>
