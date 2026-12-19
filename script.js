@@ -301,7 +301,7 @@ if(form){
   const T={
     sending:{en:'Sending',fr:'Envoi',es:'Enviando'},
     ok:{en:"Message sent. I'll get back to you shortly.",fr:'Message envoyé. Je vous réponds rapidement.',es:'Mensaje enviado. Te responderé en breve.'},
-    err:{en:'Something went wrong. Please try again, or write to sdnathanpro@gmail.com.',fr:"L'envoi a échoué. Réessayez, ou écrivez à sdnathanpro@gmail.com.",es:'Algo ha fallado. Inténtalo de nuevo o escribe a sdnathanpro@gmail.com.'},
+    err:{en:'Something went wrong. Please try again, or write to sdnprod.contact@gmail.com.',fr:"L'envoi a échoué. Réessayez, ou écrivez à sdnprod.contact@gmail.com.",es:'Algo ha fallado. Inténtalo de nuevo o escribe a sdnprod.contact@gmail.com.'},
     missing:{en:'Please fill in your name, email and message.',fr:'Merci de remplir votre nom, votre email et votre message.',es:'Rellena tu nombre, tu email y tu mensaje.'}
   }
   function mark(i){const bad=!i.checkValidity();i.classList.toggle('invalid',bad);if(bad)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
