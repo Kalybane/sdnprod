@@ -297,7 +297,7 @@ if(pipe){
   const CYCLE=14000
   const ACT=[['brief',0,.08],['sd',.15,.36],['mix',.43,.6],['app',.67,.79],['del',.86,1]]
   const FILL=[['tl',.01,.07],['m0',.08,.15],['in-a',.18,.24],['m1',.36,.43],['in-b',.46,.52],['fb-l',.53,.6],['fb-r',.53,.6],['m2',.6,.67],['m3',.79,.86]]
-  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2
+  const ease=x=>(1-Math.cos(Math.PI*x))/2
   function place(a,q){
     if(q===a.last)return;a.last=q
     const l=a.L*q
@@ -306,7 +306,7 @@ if(pipe){
     const p1=a.f.getPointAtLength(l),p0=a.f.getPointAtLength(Math.max(0,l-1))
     const ang=Math.atan2(p1.y-p0.y,p1.x-p0.x)*180/Math.PI
     a.h.setAttribute('transform',`translate(${p1.x.toFixed(2)} ${p1.y.toFixed(2)}) rotate(${ang.toFixed(1)})`)
-    a.h.style.opacity=1
+    a.h.style.opacity=a.ho=Math.min(1,q*4)
   }
   function frame(now){
     const p=(now%CYCLE)/CYCLE
@@ -316,8 +316,8 @@ if(pipe){
     FILL.forEach(([k,s,e])=>{
       const a=ars[k];if(!a)return
       const q=p>=.99?0:ease(Math.max(0,Math.min(1,(p-s)/(e-s))))
-      place(a,+q.toFixed(4))
-      a.f.style.opacity=fade;if(q>0)a.h.style.opacity=fade
+      place(a,q)
+      a.f.style.opacity=fade;if(q>0)a.h.style.opacity=(a.ho||1)*fade
     })
   }
   let run=false
