@@ -294,9 +294,9 @@ if(pipe){
     f.style.strokeDasharray=L+' '+L
     ars[g.dataset.ar]={f,h,L,last:-1}
   })
-  const CYCLE=12000
-  const ACT=[['brief',0,.1],['sd',.18,.42],['mix',.5,.72],['del',.8,1]]
-  const FILL=[['tl',.01,.08],['m0',.1,.18],['in-a',.22,.29],['m1',.42,.5],['in-b',.53,.6],['fb-l',.62,.7],['fb-r',.62,.7],['m2',.72,.8]]
+  const CYCLE=14000
+  const ACT=[['brief',0,.08],['sd',.15,.36],['mix',.43,.6],['app',.67,.79],['del',.86,1]]
+  const FILL=[['tl',.01,.07],['m0',.08,.15],['in-a',.18,.24],['m1',.36,.43],['in-b',.46,.52],['fb-l',.53,.6],['fb-r',.53,.6],['m2',.6,.67],['m3',.79,.86]]
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2
   function place(a,q){
     if(q===a.last)return;a.last=q
@@ -312,7 +312,7 @@ if(pipe){
     const p=(now%CYCLE)/CYCLE
     const fade=p>.95?Math.max(0,1-(p-.95)/.04):1
     ACT.forEach(([k,s,e])=>mods[k].classList.toggle('on',p>=s&&p<e))
-    mods.del.classList.toggle('done',p>.86&&p<.98)
+    mods.app.classList.toggle('done',p>.73&&p<.98)
     FILL.forEach(([k,s,e])=>{
       const a=ars[k];if(!a)return
       const q=p>=.99?0:ease(Math.max(0,Math.min(1,(p-s)/(e-s))))
@@ -407,4 +407,3 @@ updateNav()
 
 /* inspirations: on touch screens, a tap on a row pauses it, another tap restarts it */
 document.querySelectorAll('.shelf-view').forEach(v=>v.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')v.classList.toggle('held')}))
-
