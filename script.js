@@ -69,13 +69,49 @@ const canvas=$('#hero-canvas')
 if(canvas){
   const ctx=canvas.getContext('2d')
   let W,H,time=0,running=true,raf=0
-  function resize(){const d=Math.min(window.devicePixelRatio||1,2);W=canvas.offsetWidth;H=canvas.offsetHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)}
+  /* the wave behaves like a string: the mouse makes it ripple, with a red glow where it passes */
+  const STEP=6;let U=new Float32Array(2),V=new Float32Array(2),lineY=0
+  let mx=-1,my=-1,rawV=0,svy=0,lastY=null,lastT=0,gl=0,gx=0
+  function resize(){const d=Math.min(window.devicePixelRatio||1,2);W=canvas.offsetWidth;H=canvas.offsetHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);const n=Math.ceil(W/STEP)+2;U=new Float32Array(n);V=new Float32Array(n)}
+  const heroSec=canvas.parentElement
+  heroSec.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return
+    const r=canvas.getBoundingClientRect(),y=e.clientY-r.top,t=performance.now()
+    if(lastY!==null&&t>lastT)rawV=Math.max(-3,Math.min(3,(y-lastY)/(t-lastT)))
+    if(mx<0)gx=e.clientX-r.left
+    mx=e.clientX-r.left;my=y;lastY=y;lastT=t
+  })
+  heroSec.addEventListener('pointerleave',()=>{mx=-1;lastY=null;rawV=0})
+  function interact(){
+    svy+=(rawV-svy)*0.18;rawV*=0.85                      /* smoothed mouse speed */
+    const dist=mx<0?1e9:Math.abs(my-lineY)
+    gl+=((dist<150?1-dist/300:0)-gl)*0.06                 /* glow fades in and out */
+    if(mx>=0)gx+=(mx-gx)*0.14
+    if(dist>130)return
+    const near=1-dist/130,c=mx/STEP
+    for(let i=Math.max(1,Math.floor(c-26));i<Math.min(U.length-1,Math.ceil(c+26));i++){
+      const g=Math.exp(-((i-c)*(i-c))/128)
+      V[i]+=svy*0.7*g*near
+    }
+  }
+  function simulate(){
+    const n=U.length
+    for(let i=1;i<n-1;i++)V[i]+=(U[i-1]+U[i+1]-2*U[i])*0.12-U[i]*0.0025
+    for(let i=1;i<n-1;i++){V[i]*=0.982;U[i]+=V[i]}
+  }
+  function bend(x){const f=x/STEP,i=Math.floor(f),t=f-i,u=(U[i]||0)*(1-t)+(U[i+1]||0)*t;return 80*Math.tanh(u/80)}
   function frame(){
     ctx.clearRect(0,0,W,H)
     time+=0.008
     let centerY=H*0.72
     const hr=canvas.getBoundingClientRect(),cta=$('.hero-cta'),ses=$('#session')
     if(cta&&ses){const a=cta.getBoundingClientRect().bottom-hr.top,b=ses.getBoundingClientRect().top-hr.top;if(b-a>60)centerY=(a+b)/2}
+    lineY=centerY;interact();simulate()
+    if(gl>0.01){
+      const halo=ctx.createRadialGradient(gx,centerY,0,gx,centerY,240)
+      halo.addColorStop(0,`rgba(208,25,26,${0.06*gl})`);halo.addColorStop(1,'rgba(208,25,26,0)')
+      ctx.fillStyle=halo;ctx.fillRect(gx-240,centerY-240,480,480)
+    }
     for(let w=0;w<4;w++){
       const waveAmp=18+w*14,waveFreq=0.018-w*0.003,speed=0.6+w*0.2,alpha=0.18-w*0.035,yOffset=w*6
       ctx.beginPath()
@@ -83,13 +119,18 @@ if(canvas){
         const y1=Math.sin(x*waveFreq+time*speed)*waveAmp
         const y2=Math.sin(x*waveFreq*2.3+time*speed*1.4)*(waveAmp*0.3)
         const env=0.6+0.4*Math.sin(time*0.3+w*0.8)
-        const y=centerY+yOffset+(y1+y2)*env
+        const y=centerY+yOffset+(y1+y2)*env+bend(x)*(1-w*0.18)
         if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
       }
-      ctx.strokeStyle=`rgba(208,25,26,${alpha})`
+      if(gl>0.01){
+        const s=ctx.createRadialGradient(gx,centerY,0,gx,centerY,260)
+        s.addColorStop(0,`rgba(240,52,46,${Math.min(1,alpha+0.32*gl)})`);s.addColorStop(1,`rgba(208,25,26,${alpha})`)
+        ctx.strokeStyle=s;ctx.shadowColor=`rgba(255,40,36,${0.5*gl})`;ctx.shadowBlur=6*gl
+      }else{ctx.strokeStyle=`rgba(208,25,26,${alpha})`;ctx.shadowBlur=0}
       ctx.lineWidth=1.2-w*0.2
       ctx.stroke()
     }
+    ctx.shadowBlur=0
     ctx.beginPath();ctx.moveTo(0,centerY);ctx.lineTo(W,centerY)
     ctx.strokeStyle='rgba(208,25,26,0.06)';ctx.lineWidth=0.5;ctx.stroke()
   }
@@ -164,6 +205,8 @@ function select(li,{play=false,scroll=false,flagKey=null}={}){
   const r=$('.pl-role',li)
   LANGS.forEach(l=>pRole.setAttribute('data-'+l,r.getAttribute('data-'+l)))
   pRole.innerHTML=r.getAttribute('data-'+lang)||r.getAttribute('data-en')
+  const s=$('.pl-show',li),pShow=$('#player-show')
+  if(s&&pShow){LANGS.forEach(l=>pShow.setAttribute('data-'+l,s.getAttribute('data-'+l)||s.textContent));pShow.innerHTML=s.getAttribute('data-'+lang)||s.textContent}
   const cl=$('#cat-label-text')
   if(cl){const latest=$('.pl-btn',li).dataset.src==='yt:HiV4mL3h-eg'
     const L=latest?{en:'Latest work',fr:'Dernier travail',es:'Último trabajo'}:{en:'Now playing',fr:'En lecture',es:'Reproduciendo'}
@@ -202,7 +245,19 @@ const filterBtns=$$('.filter:not(.filter-series)'),note=$('#resound-note')
 const postersBtns=$$('.filter-series')
 const LIMIT=15,moreWrap=$('#more'),moreBtn=$('#more-btn')
 let expanded=false
-if(moreBtn)moreBtn.addEventListener('click',()=>{expanded=true;setFilter('all',null);const nxt=items[LIMIT];if(nxt)$('.pl-btn',nxt).focus({preventScroll:true})})
+function moreLabel(){
+  if(!moreBtn)return
+  const n=items.length
+  const L=expanded?{en:'Show less',fr:'Afficher moins',es:'Ver menos'}:{en:'Show everything ('+n+')',fr:'Tout afficher ('+n+')',es:'Ver todo ('+n+')'}
+  LANGS.forEach(l=>moreBtn.setAttribute('data-'+l,L[l]));moreBtn.textContent=L[lang]
+  moreBtn.setAttribute('aria-expanded',String(expanded))
+}
+if(moreBtn)moreBtn.addEventListener('click',()=>{
+  expanded=!expanded;setFilter('all',null);moreLabel()
+  if(expanded){const nxt=items[LIMIT];if(nxt)$('.pl-btn',nxt).focus({preventScroll:true})}
+  else{const first=items[0];if(first)first.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'})}
+})
+moreLabel()
 function setFilter(cat,group,name){
   filterBtns.forEach(b=>b.setAttribute('aria-pressed',String(!group&&b.dataset.filter===cat)))
   postersBtns.forEach(b=>b.setAttribute('aria-pressed',String(!!group&&b.dataset.group===group)))
@@ -211,7 +266,7 @@ function setFilter(cat,group,name){
     const ok=group?li.dataset.group===group:(cat==='all'||li.dataset.cat===cat)
     li.hidden=!ok||(limited&&i>=LIMIT&&!li.classList.contains('is-current'))
   })
-  if(moreWrap)moreWrap.hidden=!limited
+  if(moreWrap)moreWrap.hidden=!(!group&&cat==='all'&&items.length>LIMIT)
   if(note)note.hidden=!(cat==='resound'&&!group)
 }
 filterBtns.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter,null)))
@@ -223,9 +278,9 @@ postersBtns.forEach(b=>b.addEventListener('click',()=>{
 /* lights down while a video plays in view */
 let playing=false,screenVisible=false
 function updateLights(){document.body.classList.toggle('lights',playing&&screenVisible)}
-const screening=$('#screening')
+const screening=$('#player')
 if(screening&&'IntersectionObserver' in window){
-  new IntersectionObserver(([e])=>{screenVisible=e.intersectionRatio>0.45;if(!screenVisible)playing=playing&&!!$('iframe',player);updateLights()},{threshold:[0,0.45,0.7]}).observe(screening)
+  new IntersectionObserver(([e])=>{screenVisible=e.intersectionRatio>0.6;if(!screenVisible)playing=playing&&!!$('iframe',player);updateLights()},{threshold:[0,0.6,0.8]}).observe(screening)
 }
 
 
@@ -302,7 +357,8 @@ if(form){
     sending:{en:'Sending',fr:'Envoi',es:'Enviando'},
     ok:{en:"Message sent. I'll get back to you shortly.",fr:'Message envoyé. Je vous réponds rapidement.',es:'Mensaje enviado. Te responderé en breve.'},
     err:{en:'Something went wrong. Please try again, or write to sdnprod.contact@gmail.com.',fr:"L'envoi a échoué. Réessayez, ou écrivez à sdnprod.contact@gmail.com.",es:'Algo ha fallado. Inténtalo de nuevo o escribe a sdnprod.contact@gmail.com.'},
-    missing:{en:'Please fill in your name, email and message.',fr:'Merci de remplir votre nom, votre email et votre message.',es:'Rellena tu nombre, tu email y tu mensaje.'}
+    missing:{en:'Please fill in your name, email and message.',fr:'Merci de remplir votre nom, votre email et votre message.',es:'Rellena tu nombre, tu email y tu mensaje.'},
+    bademail:{en:'Please check your email address, it looks incomplete.',fr:'Vérifiez votre adresse email, elle semble incomplète.',es:'Revisa tu dirección de email, parece incompleta.'}
   }
   function mark(i){const bad=!i.checkValidity();i.classList.toggle('invalid',bad);if(bad)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
   $$('input[required],textarea[required]',form).forEach(i=>{
@@ -313,7 +369,8 @@ if(form){
     e.preventDefault()
     if(!form.checkValidity()){
       const fields=$$('input[required],textarea[required]',form);fields.forEach(mark)
-      status.textContent=T.missing[lang]
+      const em=$('#f-email',form),onlyEmail=em&&em.validity.typeMismatch&&fields.every(i=>i===em||i.checkValidity())
+      status.textContent=onlyEmail?T.bademail[lang]:T.missing[lang]
       const first=fields.find(i=>!i.checkValidity());if(first)first.focus()
       return
     }
@@ -329,5 +386,25 @@ if(form){
 
 if(items.length)setFilter('all',null)
 if(reduce.matches)$$('.motion-toggle').forEach(b=>b.hidden=true)
-applyLang(saved||'en')
+const browserLang=(navigator.language||'').slice(0,2).toLowerCase()
+applyLang(saved||(LANGS.includes(browserLang)?browserLang:'en'))
 })()
+
+/* nav: underline the section in view */
+const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')]
+const spyIds=['works','about','services','process','contact','inspirations']
+const spyMap={}
+function updateNav(){
+  const line=innerHeight*0.4;let cur=null
+  spyIds.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)cur=id})
+  const target='#'+(spyMap[cur]||cur)
+  navLinks.forEach(a=>{if(a.getAttribute('href')===target)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})
+}
+let navTick=false
+addEventListener('scroll',()=>{if(!navTick){navTick=true;requestAnimationFrame(()=>{navTick=false;updateNav()})}},{passive:true})
+addEventListener('resize',updateNav)
+updateNav()
+
+/* inspirations: on touch screens, a tap on a row pauses it, another tap restarts it */
+document.querySelectorAll('.shelf-view').forEach(v=>v.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')v.classList.toggle('held')}))
+
