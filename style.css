@@ -95,7 +95,7 @@ h2{font-size:clamp(64px,9vw,136px)}
 .works-count{margin:0;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted)}
 .filter-sep{flex:none;width:1px;height:22px;background:var(--line-2);margin:0 10px}
 .screening>*{max-width:1440px;margin-left:auto;margin-right:auto}
-.player{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 190px) * 16 / 9));margin-left:auto;margin-right:auto;background:#000;overflow:hidden;box-shadow:0 0 140px rgba(0,0,0,.9)}
+.player{position:relative;aspect-ratio:16/9;width:min(100%,calc((100vh - 330px) * 16 / 9));margin-left:auto;margin-right:auto;background:#000;overflow:hidden;box-shadow:0 0 140px rgba(0,0,0,.9)}
 .player-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s,transform .4s var(--ease)}
 .player:hover .player-poster{opacity:.9;transform:scale(1.01)}
 .player-start{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--red);color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .3s var(--ease),background .2s}
@@ -106,7 +106,7 @@ h2{font-size:clamp(64px,9vw,136px)}
 .player-flag{position:absolute;left:18px;top:16px;display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text);background:rgba(0,0,0,.55);padding:6px 10px}
 .player-flag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player-meta{width:min(100%,calc((100vh - 190px) * 16 / 9));margin-left:auto;margin-right:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;padding:22px 0 0}
+.player-meta{width:min(100%,calc((100vh - 330px) * 16 / 9));margin-left:auto;margin-right:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;padding:22px 0 0}
 .player-meta h3{font-size:clamp(28px,3.2vw,46px);line-height:1}
 .player-meta p{margin:0;font-size:15px;color:var(--text-2)}
 
@@ -280,7 +280,7 @@ img{height:auto}
   .player-start{width:64px;height:64px;margin:-32px 0 0 -32px}
   .player-start::before{inset:-10px}.player-start::after{inset:-20px}
   .player-flag{left:10px;top:10px;font-size:11px}
-  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - var(--pad) - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - var(--pad) - 24px),transparent)}
   .filter{flex:none}
 }
 @media (max-width:600px){
@@ -476,7 +476,7 @@ body.paused .marquee-track{animation-play-state:paused}
 .works-bar h2,.about-title,.services h2,.process h2,.inspi h2,.contact h2{font-size:var(--h2);line-height:.9}
 .contact h2{line-height:.95}
 /* 2. Works sur les mêmes bords que le reste du site */
-.works-bar,.player,.player-meta,.screening>.cat-label{width:100%;margin-left:0;margin-right:0}
+.works-bar,.screening>.cat-label{width:100%;margin-left:0;margin-right:0}
 .screening>*{max-width:none}
 /* 3. même espacement en haut et en bas de chaque section */
 .screening,.about,.services,.process,.inspi,.contact{padding-top:var(--sec);padding-bottom:var(--sec)}
@@ -515,7 +515,8 @@ body.paused .marquee-track{animation-play-state:paused}
 .shelf-view[data-dir="right"] .shelf-track{animation-name:shelf-right}
 .shelf-view .shelf-row{margin:0;padding:0;overflow:visible;scroll-snap-type:none}
 .shelf-view .shelf-row li{scroll-snap-align:none}
-.shelf-view:hover .shelf-track,body.paused .shelf-track{animation-play-state:paused}
+body.paused .shelf-track,.shelf-view.held .shelf-track{animation-play-state:paused}
+@media (hover:hover){.shelf-view:hover .shelf-track{animation-play-state:paused}}
 @keyframes shelf-left{from{transform:translateX(0)}to{transform:translateX(calc(var(--shift,50%) * -1))}}
 @keyframes shelf-right{from{transform:translateX(calc(var(--shift,50%) * -1))}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){
@@ -529,3 +530,25 @@ body.paused .marquee-track{animation-play-state:paused}
   color:var(--red);background:linear-gradient(170deg,#D0191A 0%,#A51314 50%,#5E0809 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .brand-name{font-size:32px}
 .site-foot .brand-name{font-size:24px}
+
+/* Re-Sound badge on thumbnails */
+.pl-item[data-cat="resound"] .pl-thumb::after{content:"Re-Sound";position:absolute;right:10px;bottom:10px;padding:4px 8px;background:rgba(0,0,0,.75);border-left:2px solid var(--red);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);pointer-events:none}
+@media (max-width:767px){.pl-item[data-cat="resound"] .pl-thumb::after{right:6px;bottom:6px;padding:3px 6px;font-size:10px}}
+
+/* Lights down: the list under the player dims too while a video plays */
+#screening .filters,#screening .playlist,#screening .more,#screening .resound-note{transition:opacity 1.2s var(--ease)}
+body.lights #screening .filters,body.lights #screening .playlist,body.lights #screening .more,body.lights #screening .resound-note{opacity:.28}
+body.lights #screening .filters:hover,body.lights #screening .filters:focus-within,body.lights #screening .playlist:hover,body.lights #screening .playlist:focus-within,body.lights #screening .more:hover,body.lights #screening .more:focus-within{opacity:1;transition-duration:.25s}
+@media (prefers-reduced-motion:reduce){#screening .filters,#screening .playlist,#screening .more,#screening .resound-note{transition:none}}
+
+/* Form: clearer highlight on the field being filled in */
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:inset 0 0 0 1px var(--red)}
+.field:focus-within label{color:var(--text)}
+
+/* Custom cursor (mouse only): red ring like the SDN logo, white and larger on links and buttons */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23D0191A' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23D0191A'/%3E%3C/svg%3E") 16 16,auto}
+  a,button,select,label,summary,[role="button"],.pl-btn,.btn,.filter,.lang-btn,.icon-btn,.menu-btn,.motion-toggle,.player-start{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%230a0a0a' stroke-width='3.2' opacity='.5'/%3E%3Ccircle cx='16' cy='16' r='13' fill='rgba(242,237,230,.12)' stroke='%23F2EDE6' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F2EDE6' stroke='%230a0a0a' stroke-width='.8'/%3E%3C/svg%3E") 16 16,pointer}
+  input,textarea{cursor:text}
+}
+
