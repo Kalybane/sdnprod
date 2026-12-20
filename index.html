@@ -63,6 +63,7 @@
     <a href="#works" data-en="Works" data-fr="Travaux" data-es="Trabajos">Works</a>
     <a href="#about" data-en="About" data-fr="À propos" data-es="Sobre mí">About</a>
     <a href="#services" data-en="Services" data-fr="Services" data-es="Servicios">Services</a>
+    <a href="#process" data-en="How I work" data-fr="Comment je travaille" data-es="Cómo trabajo">How I work</a>
     <a href="#contact" data-en="Contact" data-fr="Contact" data-es="Contacto">Contact</a>
   </nav>
   <div class="lang" role="group" aria-label="Language" data-al-en="Language" data-al-fr="Langue" data-al-es="Idioma">
@@ -100,7 +101,7 @@
     <p class="hero-sub" data-en="Sound design, editing and mixing for animated series, short and feature films." data-fr="Sound design, montage son et mixage pour séries d&#x27;animation, courts et longs métrages." data-es="Diseño sonoro, montaje y mezcla para series de animación, cortometrajes y largometrajes.">Sound design, editing and mixing for animated series, short and feature films.</p>
     <div class="hero-cta">
       <a class="btn btn-red" href="#contact" data-en="Work together" data-fr="Travailler ensemble" data-es="Trabajar juntos">Work together</a>
-      <a class="btn btn-ghost" href="#works"><span data-en="See my work" data-fr="Voir mes projets" data-es="Ver mis trabajos">See my work</span><span class="arrow" aria-hidden="true">→</span></a>
+      <button type="button" class="btn btn-ghost" id="play-reel"><span data-en="Watch the showreel" data-fr="Voir le showreel" data-es="Ver el showreel">Watch the showreel</span><span class="arrow" aria-hidden="true">▶</span></button>
     </div>
     <div class="session" id="session">
       <div class="track" aria-hidden="true"><span class="track-name">MIX</span><div class="lane"><i class="clip mix" style="left:0%;width:100%" data-l="0" data-w="100"></i></div></div>
@@ -137,7 +138,7 @@
     <div class="filters" role="group" aria-label="Filter the work" data-al-en="Filter the work" data-al-fr="Filtrer les travaux" data-al-es="Filtrar los trabajos">
       <button type="button" class="filter" data-filter="all" aria-pressed="true" data-en="All" data-fr="Tout" data-es="Todo">All</button>
       <button type="button" class="filter" data-filter="series" aria-pressed="false" data-en="Series" data-fr="Séries" data-es="Series">Series</button>
-      <button type="button" class="filter" data-filter="film" aria-pressed="false" data-en="Short film" data-fr="Courts métrages" data-es="Cortometrajes">Short film</button>
+      <button type="button" class="filter" data-filter="film" aria-pressed="false" data-en="Short films" data-fr="Courts métrages" data-es="Cortometrajes">Short films</button>
       <button type="button" class="filter" data-filter="resound" aria-pressed="false">Re-Sound</button>
     </div>
     <p class="resound-note" id="resound-note" hidden data-en="Personal exercises. I replace the entire soundtrack of an existing scene from scratch: sound design, editing, mixing. No original sound kept." data-fr="Exercices personnels. Je remplace intégralement la bande son d'une scène existante, de zéro : sound design, montage, mixage. Aucun son original conservé." data-es="Ejercicios personales. Reemplazo toda la banda sonora de una escena existente desde cero: sound design, montaje, mezcla. Ningún sonido original conservado.">Personal exercises. I replace the entire soundtrack of an existing scene from scratch: sound design, editing, mixing. No original sound kept.</p>
@@ -548,15 +549,17 @@
 <section class="process dimmable" id="process">
   <p class="kicker" data-en="Process" data-fr="Processus" data-es="Proceso">Process</p>
   <h2 data-en="How I work" data-fr="Comment je travaille" data-es="Cómo trabajo">How I work</h2>
-  <div class="process-steps">
-    <div class="step"><h3 data-en="Brief &amp; listen" data-fr="Brief &amp; écoute" data-es="Brief y escucha">Brief &amp; listen</h3><p data-en="We start with your intentions, references and constraints. I study the picture and propose a sound direction before any editing begins." data-fr="On part de vos intentions, de vos références et de vos contraintes. J&#x27;étudie l&#x27;image et je propose une direction sonore avant de commencer le montage." data-es="Partimos de tus intenciones, referencias y restricciones. Estudio la imagen y propongo una dirección sonora antes de empezar el montaje.">We start with your intentions, references and constraints. I study the picture and propose a sound direction before any editing begins.</p></div>
-    <div class="step"><h3 data-en="Production" data-fr="Production" data-es="Producción">Production</h3><p data-en="I work from my studio and send previews along the way, so you can react early. You talk to me directly and adjustments come back quickly." data-fr="Je travaille depuis mon studio et j&#x27;envoie des previews en cours de route, pour que vous puissiez réagir tôt. Vous échangez directement avec moi et les ajustements reviennent vite." data-es="Trabajo desde mi estudio y envío previews durante el proceso para que puedas reaccionar pronto. Hablas directamente conmigo y los ajustes llegan rápido.">I work from my studio and send previews along the way, so you can react early. You talk to me directly and adjustments come back quickly.</p></div>
-    <div class="step"><h3 data-en="Delivery" data-fr="Livraison" data-es="Entrega">Delivery</h3><p data-en="You receive the final mix and stems in the formats your distribution needs, mastered for web, broadcast or cinema, on the agreed date." data-fr="Vous recevez le mix final et les stems dans les formats dont votre diffusion a besoin, masterisés pour le web, le broadcast ou le cinéma, à la date convenue." data-es="Recibes el mix final y los stems en los formatos que necesita tu distribución, masterizados para web, broadcast o cine, en la fecha acordada.">You receive the final mix and stems in the formats your distribution needs, mastered for web, broadcast or cinema, on the agreed date.</p></div>
-  </div>
+  <ol class="pipeline-mobile">
+    <li><strong data-en="Brief" data-fr="Brief" data-es="Brief">Brief</strong><span data-en="Consultation · Art direction · Analysis · References · Format locked" data-fr="Consultation · Direction artistique · Analyse · Références · Format validé" data-es="Consulta · Dirección artística · Análisis · Referencias · Formato definido">Consultation · Art direction · Analysis · References · Format locked</span></li>
+    <li><strong data-en="Sound design" data-fr="Sound design" data-es="Sound design">Sound design</strong><span data-en="Sound editing · SFX · Foley · Voice processing · Image sync · Preview" data-fr="Montage son · SFX · Bruitage · Traitement des voix · Sync image · Preview" data-es="Montaje de sonido · SFX · Foley · Procesamiento de voz · Sync imagen · Preview">Sound editing · SFX · Foley · Voice processing · Image sync · Preview</span></li>
+    <li class="loop" aria-hidden="false"><span data-en="Previews to the director or production, feedback on sound design and mixing" data-fr="Previews au réalisateur ou à la production, retours sur le sound design et le mixage" data-es="Previews al director o a la producción, comentarios sobre el sound design y la mezcla">Previews to the director or production, feedback on sound design and mixing</span></li>
+    <li><strong data-en="Mixing" data-fr="Mixage" data-es="Mezcla">Mixing</strong><span data-en="Voice · Music · SFX · Narrative balance · Mastering · Format specs · Preview" data-fr="Voix · Musique · SFX · Équilibre narratif · Mastering · Specs format · Preview" data-es="Voz · Música · SFX · Equilibrio narrativo · Mastering · Specs de formato · Preview">Voice · Music · SFX · Narrative balance · Mastering · Format specs · Preview</span></li>
+    <li class="is-final"><strong data-en="Delivery" data-fr="Livraison" data-es="Entrega">Delivery</strong><span data-en="Stems export · Masters per format · Web · Broadcast · Cinema · Approved" data-fr="Export des stems · Masters par format · Web · Broadcast · Cinéma · Validé" data-es="Export de stems · Masters por formato · Web · Broadcast · Cine · Aprobado">Stems export · Masters per format · Web · Broadcast · Cinema · Approved</span></li>
+  </ol>
   <figure class="diagram">
     <svg class="pipeline" viewBox="0 0 1200 600" role="img" aria-labelledby="pipe-title pipe-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="pipe-title" data-en="Audio pipeline" data-fr="Pipeline audio" data-es="Flujo de trabajo de audio">Audio pipeline</title>
-<desc id="pipe-desc" data-en="Brief, sound design, mixing, then delivery. Voice and music come in during sound design and mixing. The director or production receives previews and sends feedback on sound design and mixing. Work starts on a time locked edit." data-fr="Brief, sound design, mixage, puis livraison. Les voix et la musique arrivent pendant le sound design et le mixage. Le réalisateur ou la production reçoit des previews et fait ses retours sur le sound design et le mixage. Le travail démarre sur un montage image verrouillé." data-es="Brief, sound design, mezcla y entrega. Las voces y la música llegan durante el sound design y la mezcla. El director o la producción recibe previews y envía comentarios sobre el sound design y la mezcla. El trabajo empieza sobre un montaje bloqueado.">Brief, sound design, mixing, then delivery. Voice and music come in during sound design and mixing. The director or production receives previews and sends feedback on sound design and mixing. Work starts on a time locked edit.</desc>
+<desc id="pipe-desc" data-en="Brief, sound design, mixing, then delivery. Voice and music come in during sound design and mixing. The director or production receives previews and sends feedback on sound design and mixing. Work starts once the picture is locked." data-fr="Brief, sound design, mixage, puis livraison. Les voix et la musique arrivent pendant le sound design et le mixage. Le réalisateur ou la production reçoit des previews et fait ses retours sur le sound design et le mixage. Le travail démarre sur un montage image verrouillé." data-es="Brief, sound design, mezcla y entrega. Las voces y la música llegan durante el sound design y la mezcla. El director o la producción recibe previews y envía comentarios sobre el sound design y la mezcla. El trabajo empieza sobre un montaje bloqueado.">Brief, sound design, mixing, then delivery. Voice and music come in during sound design and mixing. The director or production receives previews and sends feedback on sound design and mixing. Work starts once the picture is locked.</desc>
 <g class="pin">
 <rect class="pin-box" x="400" y="10" width="400" height="66" rx="3"/>
 <text class="pin-name" x="600" y="38" text-anchor="middle" data-en="Voice · Music" data-fr="Voix · Musique" data-es="Voz · Música">Voice · Music</text>
@@ -575,7 +578,7 @@
 <g class="ar ar-in" data-ar="tl"><path class="ar-fill" d="M380 472 V414"/><polygon class="ar-h" points="0,-6 10,0 0,6" transform="translate(380 414) rotate(-90)"/></g>
 <g class="tl"><rect class="tl-box" x="200" y="472" width="230" height="58" rx="3"/>
 <g class="tl-lock" transform="translate(224 492)"><rect x="0" y="6" width="14" height="11" rx="1.5"/><path d="M3 6V3.5a4 4 0 0 1 8 0V6"/></g>
-<text class="tl-name" x="248" y="497" text-anchor="start" data-en="Time locked" data-fr="Time locked" data-es="Time locked">Time locked</text>
+<text class="tl-name" x="248" y="497" text-anchor="start" data-en="Picture lock" data-fr="Picture lock" data-es="Picture lock">Picture lock</text>
 <text class="tl-sub" x="248" y="517" text-anchor="start" data-en="Fixed edit · Fixed duration" data-fr="Montage fixe · Durée fixe" data-es="Edición fija · Duración fija">Fixed edit · Fixed duration</text>
 </g>
 <g class="pm" data-mod="brief">
@@ -643,31 +646,69 @@
       <button type="button" class="btn-small" id="glossary-btn" aria-expanded="false" aria-controls="glossary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-en="Glossary" data-fr="Glossaire" data-es="Glosario">Glossary</span></button>
     </figcaption>
   </figure>
-  <ol class="pipeline-mobile">
-    <li><strong data-en="Brief" data-fr="Brief" data-es="Brief">Brief</strong><span data-en="Consultation · Art direction · Analysis · References · Format locked" data-fr="Consultation · Direction artistique · Analyse · Références · Format validé" data-es="Consulta · Dirección artística · Análisis · Referencias · Formato definido">Consultation · Art direction · Analysis · References · Format locked</span></li>
-    <li><strong data-en="Sound design" data-fr="Sound design" data-es="Sound design">Sound design</strong><span data-en="Sound editing · SFX · Foley · Voice processing · Image sync · Preview" data-fr="Montage son · SFX · Bruitage · Traitement des voix · Sync image · Preview" data-es="Montaje de sonido · SFX · Foley · Procesamiento de voz · Sync imagen · Preview">Sound editing · SFX · Foley · Voice processing · Image sync · Preview</span></li>
-    <li class="loop" aria-hidden="false"><span data-en="Previews to the director or production, feedback on sound design and mixing" data-fr="Previews au réalisateur ou à la production, retours sur le sound design et le mixage" data-es="Previews al director o a la producción, comentarios sobre el sound design y la mezcla">Previews to the director or production, feedback on sound design and mixing</span></li>
-    <li><strong data-en="Mixing" data-fr="Mixage" data-es="Mezcla">Mixing</strong><span data-en="Voice · Music · SFX · Narrative balance · Mastering · Format specs · Preview" data-fr="Voix · Musique · SFX · Équilibre narratif · Mastering · Specs format · Preview" data-es="Voz · Música · SFX · Equilibrio narrativo · Mastering · Specs de formato · Preview">Voice · Music · SFX · Narrative balance · Mastering · Format specs · Preview</span></li>
-    <li class="is-final"><strong data-en="Delivery" data-fr="Livraison" data-es="Entrega">Delivery</strong><span data-en="Stems export · Masters per format · Web · Broadcast · Cinema · Approved" data-fr="Export des stems · Masters par format · Web · Broadcast · Cinéma · Validé" data-es="Export de stems · Masters por formato · Web · Broadcast · Cine · Aprobado">Stems export · Masters per format · Web · Broadcast · Cinema · Approved</span></li>
-  </ol>
   <div class="glossary" id="glossary" role="region" aria-labelledby="glossary-title" hidden>
     <div class="glossary-head">
       <h3 id="glossary-title" data-en="Glossary" data-fr="Glossaire" data-es="Glosario">Glossary</h3>
       <button type="button" class="icon-btn" id="glossary-close" aria-label="Close the glossary" data-al-en="Close the glossary" data-al-fr="Fermer le glossaire" data-al-es="Cerrar el glosario"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5"/></svg></button>
     </div>
     <dl>
-      <div><dt data-en="Time Locked" data-fr="Time Locked" data-es="Time Locked">Time Locked</dt><dd data-en="The edit is finalized before sound work begins. Picture length and cut points are fixed, no changes allowed during production to avoid costly re-syncing." data-fr="Le montage est finalisé avant tout travail sonore. La durée et les coupes sont fixes, aucun changement autorisé en cours de production pour éviter toute conformation." data-es="El montaje se finaliza antes del trabajo de sonido. La duración y los cortes son fijos, sin cambios permitidos durante la producción para evitar la conformación.">The edit is finalized before sound work begins. Picture length and cut points are fixed, no changes allowed during production to avoid costly re-syncing.</dd></div>
+      <div><dt data-en="Picture Lock" data-fr="Picture Lock" data-es="Picture Lock">Picture Lock</dt><dd data-en="The edit is finalized before sound work begins. Picture length and cut points are fixed, no changes allowed during production to avoid costly re-syncing." data-fr="Le montage est finalisé avant tout travail sonore. La durée et les coupes sont fixes, aucun changement autorisé en cours de production pour éviter toute conformation." data-es="El montaje se finaliza antes del trabajo de sonido. La duración y los cortes son fijos, sin cambios permitidos durante la producción para evitar la conformación.">The edit is finalized before sound work begins. Picture length and cut points are fixed, no changes allowed during production to avoid costly re-syncing.</dd></div>
       <div><dt data-en="Sound Editing" data-fr="Montage Son" data-es="Montaje de Sonido">Sound Editing</dt><dd data-en="The process of assembling and synchronizing all audio elements to picture, dialogue, ambiences, effects, frame by frame." data-fr="Processus d&#x27;assemblage et de synchronisation de tous les éléments audio à l&#x27;image, dialogues, ambiances, effets, image par image." data-es="Proceso de ensamblaje y sincronización de todos los elementos de audio con la imagen, diálogos, ambientes, efectos, fotograma a fotograma.">The process of assembling and synchronizing all audio elements to picture, dialogue, ambiences, effects, frame by frame.</dd></div>
       <div><dt data-en="SFX" data-fr="SFX" data-es="SFX">SFX</dt><dd data-en="Sound Effects. Designed or recorded sounds that bring life to on-screen events: impacts, atmospheres, UI sounds, transitions." data-fr="Effets sonores. Sons créés ou enregistrés qui donnent vie aux événements à l&#x27;écran : impacts, ambiances, sons UI, transitions." data-es="Efectos de sonido. Sonidos diseñados o grabados que dan vida a los eventos en pantalla: impactos, atmósferas, sonidos UI, transiciones.">Sound Effects. Designed or recorded sounds that bring life to on-screen events: impacts, atmospheres, UI sounds, transitions.</dd></div>
       <div><dt data-en="Foley" data-fr="Foley" data-es="Foley">Foley</dt><dd data-en="Recreated everyday sounds performed and recorded in sync with the image, footsteps, cloth, props. Named after pioneer Jack Foley." data-fr="Sons du quotidien recréés et enregistrés en sync avec l&#x27;image, pas, tissus, accessoires. Nommé d&#x27;après le pionnier Jack Foley." data-es="Sonidos cotidianos recreados y grabados en sincronía con la imagen, pasos, telas, accesorios. Nombrado así por el pionero Jack Foley.">Recreated everyday sounds performed and recorded in sync with the image, footsteps, cloth, props. Named after pioneer Jack Foley.</dd></div>
       <div><dt data-en="Voice Processing" data-fr="Traitement des Voix" data-es="Procesamiento de Voz">Voice Processing</dt><dd data-en="Cleaning, equalizing and placing recorded dialogue into the sonic environment of the project. Includes noise removal and perspective matching." data-fr="Nettoyage, égalisation et placement des dialogues enregistrés dans l&#x27;environnement sonore du projet. Inclut la suppression du bruit et la mise en perspective." data-es="Limpieza, ecualización y colocación de los diálogos grabados en el entorno sonoro del proyecto. Incluye eliminación de ruido y ajuste de perspectiva.">Cleaning, equalizing and placing recorded dialogue into the sonic environment of the project. Includes noise removal and perspective matching.</dd></div>
       <div><dt data-en="Mastering" data-fr="Mastering" data-es="Mastering">Mastering</dt><dd data-en="Final stage of audio processing that optimizes the mix for a specific distribution format, loudness, dynamic range, and frequency balance." data-fr="Étape finale du traitement audio qui optimise le mix pour un format de distribution spécifique, loudness, dynamique et équilibre fréquentiel." data-es="Etapa final del procesamiento de audio que optimiza el mix para un formato de distribución específico, loudness, rango dinámico y equilibrio de frecuencias.">Final stage of audio processing that optimizes the mix for a specific distribution format, loudness, dynamic range, and frequency balance.</dd></div>
       <div><dt data-en="Stems" data-fr="Stems" data-es="Stems">Stems</dt><dd data-en="Separate audio exports grouped by category: dialogue stem, music stem, effects stem. Allows precise control during broadcast or dubbing." data-fr="Exports audio séparés par catégorie : stem dialogue, stem musique, stem effets. Permet un contrôle précis lors de la diffusion ou du doublage." data-es="Exportaciones de audio separadas por categoría: stem de diálogo, stem de música, stem de efectos. Permite un control preciso durante la emisión o el doblaje.">Separate audio exports grouped by category: dialogue stem, music stem, effects stem. Allows precise control during broadcast or dubbing.</dd></div>
-      <div><dt data-en="Format Specs" data-fr="Specs Format" data-es="Specs de Formato">Format Specs</dt><dd data-en="Technical requirements per distribution channel. Web (−14 LUFS stereo), Broadcast (−23 LUFS, 5.1), Cinema (−20 LUFS, Dolby Atmos) each have distinct loudness and codec standards." data-fr="Exigences techniques par canal de distribution. Web (−14 LUFS stéréo), Broadcast (−23 LUFS, 5.1), Cinéma (−20 LUFS, Dolby Atmos) ont chacun leurs normes de loudness et codec." data-es="Requisitos técnicos por canal de distribución. Web (−14 LUFS estéreo), Broadcast (−23 LUFS, 5.1), Cine (−20 LUFS, Dolby Atmos) tienen cada uno sus normas de loudness y codec.">Technical requirements per distribution channel. Web (−14 LUFS stereo), Broadcast (−23 LUFS, 5.1), Cinema (−20 LUFS, Dolby Atmos) each have distinct loudness and codec standards.</dd></div>
+      <div><dt data-en="Format Specs" data-fr="Specs Format" data-es="Specs de Formato">Format Specs</dt><dd data-en="Technical requirements per distribution channel. Web (−14 LUFS stereo), Broadcast (−23 LUFS, 5.1), Cinema (5.1 or Dolby Atmos, mixed at a calibrated playback level rather than a LUFS target) each have distinct loudness and codec standards." data-fr="Exigences techniques par canal de distribution. Web (−14 LUFS stéréo), Broadcast (−23 LUFS, 5.1), Cinéma (5.1 ou Dolby Atmos, mixé à un niveau d&#x27;écoute calibré plutôt qu&#x27;à une cible LUFS) ont chacun leurs normes de loudness et codec." data-es="Requisitos técnicos por canal de distribución. Web (−14 LUFS estéreo), Broadcast (−23 LUFS, 5.1), Cine (5.1 o Dolby Atmos, mezclado a un nivel de escucha calibrado en lugar de un objetivo LUFS) tienen cada uno sus normas de loudness y codec.">Technical requirements per distribution channel. Web (−14 LUFS stereo), Broadcast (−23 LUFS, 5.1), Cinema (5.1 or Dolby Atmos, mixed at a calibrated playback level rather than a LUFS target) each have distinct loudness and codec standards.</dd></div>
       <div><dt data-en="Preview" data-fr="Preview" data-es="Preview">Preview</dt><dd data-en="An intermediate export sent to the client or director during production. Allows validation of creative choices before the final mix, avoids costly last-minute changes." data-fr="Export intermédiaire envoyé au client ou au réalisateur en cours de production. Permet de valider les choix créatifs avant le mix final, évite les changements coûteux de dernière minute." data-es="Exportación intermedia enviada al cliente o director durante la producción. Permite validar las decisiones creativas antes del mix final, evita cambios costosos de última hora.">An intermediate export sent to the client or director during production. Allows validation of creative choices before the final mix, avoids costly last-minute changes.</dd></div>
       <div><dt data-en="Linear" data-fr="Linéaire" data-es="Lineal">Linear</dt><dd data-en="Working method where audio is edited and synchronized directly against the locked picture, from start to finish, in real time with the image." data-fr="Méthode de travail où l&#x27;audio est monté et synchronisé directement contre l&#x27;image verrouillée, du début à la fin, en temps réel avec l&#x27;image." data-es="Método de trabajo donde el audio se edita y sincroniza directamente sobre la imagen bloqueada, de principio a fin, en tiempo real con la imagen.">Working method where audio is edited and synchronized directly against the locked picture, from start to finish, in real time with the image.</dd></div>
     </dl>
   </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact dimmable" id="contact">
+  <div class="contact-left">
+    <p class="kicker" data-en="Contact" data-fr="Contact" data-es="Contacto">Contact</p>
+    <h2 data-en="A project?&lt;br&gt;&lt;span class=&quot;red&quot;&gt;Let's talk.&lt;/span&gt;" data-fr="Un projet ?&lt;br&gt;&lt;span class=&quot;red&quot;&gt;Parlons-en.&lt;/span&gt;" data-es="¿Un proyecto?&lt;br&gt;&lt;span class=&quot;red&quot;&gt;Hablemos.&lt;/span&gt;">A project?<br><span class="red">Let's talk.</span></h2>
+    <p data-en="Based in France, working remotely. Tell me about your film, series or project and I&#x27;ll get back to you." data-fr="Basé en France, je travaille à distance. Parlez-moi de votre film, de votre série ou de votre projet, et je vous réponds." data-es="Con base en Francia, trabajo en remoto. Cuéntame tu película, tu serie o tu proyecto y te responderé.">Based in France, working remotely. Tell me about your film, series or project and I'll get back to you.</p>
+    <ul class="contact-links">
+      <li><a href="https://www.youtube.com/@SDN_M" target="_blank" rel="noopener">YouTube · SDN_M</a></li>
+      <li><a href="https://linktr.ee/SDN_M" target="_blank" rel="noopener">Linktree · SDN_M</a></li>
+    </ul>
+  </div>
+  <form class="contact-form" id="contact-form" novalidate action="https://formspree.io/f/mgorplea" method="POST">
+    <div class="field">
+      <label for="f-name" data-en="Name" data-fr="Nom" data-es="Nombre">Name</label>
+      <input type="text" name="name" id="f-name" aria-describedby="form-status" autocomplete="name" required placeholder="Your name" data-ph-en="Your name" data-ph-fr="Votre nom" data-ph-es="Tu nombre">
+    </div>
+    <div class="field">
+      <label for="f-email">Email</label>
+      <input type="email" name="email" id="f-email" aria-describedby="form-status" autocomplete="email" required placeholder="your@email.com" data-ph-en="your@email.com" data-ph-fr="votre@email.com" data-ph-es="tu@email.com">
+    </div>
+    <div class="field">
+      <label for="f-type" data-en="Project type" data-fr="Type de projet" data-es="Tipo de proyecto">Project type</label>
+      <select name="project_type" id="f-type">
+        <option value="" data-en="Select" data-fr="Sélectionner" data-es="Seleccionar">Select</option>
+        <option value="Feature film" data-en="Feature film" data-fr="Long métrage" data-es="Largometraje">Feature film</option>
+        <option value="Short film" data-en="Short film" data-fr="Court métrage" data-es="Cortometraje">Short film</option>
+        <option value="Series / Animation" data-en="Series / Animation" data-fr="Série / Animation" data-es="Serie / Animación">Series / Animation</option>
+        <option value="Advertising / Branding" data-en="Advertising / Branding" data-fr="Publicité / Branding" data-es="Publicidad / Branding">Advertising / Branding</option>
+        <option value="Motion design" data-en="Motion design" data-fr="Motion design" data-es="Motion design">Motion design</option>
+        <option value="Video game" data-en="Video game" data-fr="Jeu vidéo" data-es="Videojuego">Video game</option>
+        <option value="Individual project" data-en="Individual project" data-fr="Projet individuel" data-es="Proyecto individual">Individual project</option>
+        <option value="Other" data-en="Other" data-fr="Autre" data-es="Otro">Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-msg" data-en="Message" data-fr="Message" data-es="Mensaje">Message</label>
+      <textarea name="message" id="f-msg" aria-describedby="form-status" rows="6" required placeholder="Describe your project" data-ph-en="Describe your project" data-ph-fr="Décrivez votre projet" data-ph-es="Describe tu proyecto"></textarea>
+    </div>
+    <input type="hidden" name="_subject" value="Nouveau message SDN Portfolio">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <button type="submit" class="btn btn-red" id="form-submit" data-en="Send message" data-fr="Envoyer le message" data-es="Enviar mensaje">Send message</button>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
 <!-- INSPIRATIONS -->
@@ -939,51 +980,6 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact dimmable" id="contact">
-  <div class="contact-left">
-    <p class="kicker" data-en="Contact" data-fr="Contact" data-es="Contacto">Contact</p>
-    <h2 data-en="A project?&lt;br&gt;&lt;span class=&quot;red&quot;&gt;Let's talk.&lt;/span&gt;" data-fr="Un projet ?&lt;br&gt;&lt;span class=&quot;red&quot;&gt;Parlons-en.&lt;/span&gt;" data-es="¿Un proyecto?&lt;br&gt;&lt;span class=&quot;red&quot;&gt;Hablemos.&lt;/span&gt;">A project?<br><span class="red">Let's talk.</span></h2>
-    <p data-en="Based in France, working remotely. Tell me about your film, series or project and I&#x27;ll get back to you." data-fr="Basé en France, je travaille à distance. Parlez-moi de votre film, de votre série ou de votre projet, et je vous réponds." data-es="Con base en Francia, trabajo en remoto. Cuéntame tu película, tu serie o tu proyecto y te responderé.">Based in France, working remotely. Tell me about your film, series or project and I'll get back to you.</p>
-    <ul class="contact-links">
-      <li><a href="https://www.youtube.com/@SDN_M" target="_blank" rel="noopener">YouTube · SDN_M</a></li>
-      <li><a href="https://linktr.ee/SDN_M" target="_blank" rel="noopener">Linktree · SDN_M</a></li>
-    </ul>
-  </div>
-  <form class="contact-form" id="contact-form" novalidate action="https://formspree.io/f/mgorplea" method="POST">
-    <div class="field">
-      <label for="f-name" data-en="Name" data-fr="Nom" data-es="Nombre">Name</label>
-      <input type="text" name="name" id="f-name" aria-describedby="form-status" autocomplete="name" required placeholder="Your name" data-ph-en="Your name" data-ph-fr="Votre nom" data-ph-es="Tu nombre">
-    </div>
-    <div class="field">
-      <label for="f-email">Email</label>
-      <input type="email" name="email" id="f-email" aria-describedby="form-status" autocomplete="email" required placeholder="your@email.com" data-ph-en="your@email.com" data-ph-fr="votre@email.com" data-ph-es="tu@email.com">
-    </div>
-    <div class="field">
-      <label for="f-type" data-en="Project type" data-fr="Type de projet" data-es="Tipo de proyecto">Project type</label>
-      <select name="project_type" id="f-type">
-        <option value="" data-en="Select" data-fr="Sélectionner" data-es="Seleccionar">Select</option>
-        <option value="Feature film" data-en="Feature film" data-fr="Long métrage" data-es="Largometraje">Feature film</option>
-        <option value="Short film" data-en="Short film" data-fr="Court métrage" data-es="Cortometraje">Short film</option>
-        <option value="Series / Animation" data-en="Series / Animation" data-fr="Série / Animation" data-es="Serie / Animación">Series / Animation</option>
-        <option value="Advertising / Branding" data-en="Advertising / Branding" data-fr="Publicité / Branding" data-es="Publicidad / Branding">Advertising / Branding</option>
-        <option value="Motion design" data-en="Motion design" data-fr="Motion design" data-es="Motion design">Motion design</option>
-        <option value="Video game" data-en="Video game" data-fr="Jeu vidéo" data-es="Videojuego">Video game</option>
-        <option value="Individual project" data-en="Individual project" data-fr="Projet individuel" data-es="Proyecto individual">Individual project</option>
-        <option value="Other" data-en="Other" data-fr="Autre" data-es="Otro">Other</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="f-msg" data-en="Message" data-fr="Message" data-es="Mensaje">Message</label>
-      <textarea name="message" id="f-msg" aria-describedby="form-status" rows="6" required placeholder="Describe your project" data-ph-en="Describe your project" data-ph-fr="Décrivez votre projet" data-ph-es="Describe tu proyecto"></textarea>
-    </div>
-    <input type="hidden" name="_subject" value="Nouveau message SDN Portfolio">
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-    <button type="submit" class="btn btn-red" id="form-submit" data-en="Send message" data-fr="Envoyer le message" data-es="Enviar mensaje">Send message</button>
-    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-  </form>
 </section>
 
 </main>
